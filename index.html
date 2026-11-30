@@ -174,58 +174,173 @@
       clearTimers();points=0;round=0;running=true;updateHud();$("#startGame").textContent="EN JUEGO";feedback.textContent="¡Vamos!";
       ({fishing:startFishing,uno:startUno,football:startFootball,handball:startHandball,plant:startPlant,swim:startSwim,geo:startGeo,pe:startPE})[current]();
     }
+    let arcadeFrame = 0;
+    const TAU = Math.PI * 2;
+    const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+    const rnd = (a,b)=>a+Math.random()*(b-a);
+    const roundRect=(c,x,y,w,h,r,fill,stroke)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}};
+    const text=(c,s,x,y,size=18,color="#17304e",align="center",weight="700")=>{c.fillStyle=color;c.font=weight+" "+size+"px 'DM Sans',sans-serif";c.textAlign=align;c.fillText(s,x,y);};
+    const ellipse=(c,x,y,rx,ry,color)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=color;c.fill();};
+    function canvasGame(state,draw,handlers={}){
+      stage.innerHTML='<canvas class="arcade-canvas" id="arcadeCanvas" width="800" height="450" tabindex="0" aria-label="Minijuego interactivo. Usá el mouse, toque o teclado."></canvas><div class="canvas-hint" id="canvasHint">'+(handlers.hint||"Interactuá con el escenario para jugar")+'</div>';
+      const canvas=$("#arcadeCanvas"),ctx=canvas.getContext("2d");
+      let pointer={x:0,y:0,down:false,startX:0,startY:0},active=true;
+      const pos=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*800,y:(e.clientY-r.top)/r.height*450};};
+      canvas.addEventListener("pointerdown",e=>{e.preventDefault();canvas.setPointerCapture?.(e.pointerId);const p=pos(e);pointer={...p,down:true,startX:p.x,startY:p.y};handlers.down?.(p,state,pointer);});
+      canvas.addEventListener("pointermove",e=>{const p=pos(e);pointer.x=p.x;pointer.y=p.y;handlers.move?.(p,state,pointer);});
+      canvas.addEventListener("pointerup",e=>{const p=pos(e);pointer.x=p.x;pointer.y=p.y;pointer.down=false;handlers.up?.(p,state,pointer);});
+      canvas.addEventListener("pointercancel",()=>{pointer.down=false;});
+      const key=e=>{if(!running||!active)return;const k=e.key.toLowerCase();if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(k))e.preventDefault();handlers.key?.(k,state);};
+      window.addEventListener("keydown",key);
+      const cleanup=()=>{active=false;window.removeEventListener("keydown",key);};
+      const frame=()=>{if(!running||!active||!canvas.isConnected){cleanup();return;}draw(ctx,state,pointer);arcadeFrame=requestAnimationFrame(frame);};
+      canvas.focus({preventScroll:true});frame();
+      return {canvas,ctx,state,cleanup};
+    }
+    function setHint(s){const h=$("#canvasHint");if(h)h.textContent=s;}
+    function sceneBase(c,top="#9bdcf4",bottom="#277cb7"){
+      const g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,top);g.addColorStop(1,bottom);c.fillStyle=g;c.fillRect(0,0,800,450);
+      ellipse(c,400,370,440,95,"#163d61");
+    }
+    function drawDock(c){
+      c.save();c.fillStyle="#8b5a35";c.beginPath();c.moveTo(0,290);c.lineTo(250,290);c.lineTo(205,450);c.lineTo(0,450);c.fill();
+      for(let i=0;i<5;i++){c.strokeStyle="#d39a62";c.lineWidth=4;c.beginPath();c.moveTo(12,310+i*29);c.lineTo(238-i*9,310+i*29);c.stroke();}
+      c.restore();
+    }
     function startFishing(){
-      round=1;updateHud();let ready=false;
-      stage.innerHTML='<div class="fishing-scene"><div class="water-surface"></div><div class="fish-target">🐟</div><p id="fishMessage">Esperá... no te apures.</p><button class="action-game-btn" id="fishTap" disabled>¡PICÓ!</button></div>';
-      const delay=()=>{if(!running)return;ready=false;$("#fishTap").disabled=true;$("#fishMessage").textContent="Esperá que pique...";later(()=>{if(!running)return;ready=true;$("#fishTap").disabled=false;$("#fishMessage").textContent="¡AHORA! ¡PICÓ!";sound(850);},1200+Math.random()*2500);};
-      $("#fishTap").onclick=()=>{if(!running)return;if(!ready){feedback.textContent="¡Demasiado pronto! Esperá la señal.";sound(160);return;}ready=false;addPoints(10);round++;if(round>3){finish();return;}updateHud();$("#fishMessage").textContent="¡Buena pesca!";$("#fishTap").disabled=true;later(delay,700);};
-      delay();
+      const s={round:1,phase:"cast",hook:{x:405,y:205},fish:{x:620,y:250,dir:-1},biteAt:0,score:0,casts:0,miss:0};
+      function draw(c,a){
+        sceneBase(c,"#a9e8ff","#0878a8");
+        for(let i=0;i<9;i++){c.strokeStyle="rgba(255,255,255,.22)";c.lineWidth=3;c.beginPath();c.ellipse((i*117+performance.now()*.025)%900-40,260+i%3*48,70,9,0,0,TAU);c.stroke();}
+        drawDock(c);c.save();c.shadowColor="#0005";c.shadowBlur=15;c.shadowOffsetY=9;
+        c.fillStyle="#f5c58a";c.beginPath();c.moveTo(0,285);c.lineTo(270,285);c.lineTo(228,325);c.lineTo(0,325);c.fill();c.restore();
+        c.strokeStyle="#65472d";c.lineWidth=8;c.beginPath();c.moveTo(140,288);c.lineTo(300,92);c.stroke();c.strokeStyle="#e9e5d8";c.lineWidth=2;c.beginPath();c.moveTo(300,92);c.quadraticCurveTo(450,160,a.hook.x,a.hook.y);c.stroke();
+        ellipse(c,a.hook.x,a.hook.y+7,8,12,"#f5e6c7");c.strokeStyle="#f5e6c7";c.lineWidth=3;c.beginPath();c.arc(a.hook.x+6,a.hook.y+12,9,0,Math.PI);c.stroke();
+        const fx=a.fish.x,fy=a.fish.y+Math.sin(performance.now()/230)*5;
+        c.save();c.translate(fx,fy);c.scale(a.fish.dir,1);ellipse(c,0,0,25,13,"#ffb54d");c.fillStyle="#ff8a32";c.beginPath();c.moveTo(-20,0);c.lineTo(-42,-14);c.lineTo(-42,14);c.fill();ellipse(c,12,-4,3,3,"#17304e");c.restore();
+        if(a.phase==="cast"){text(c,"LANZÁ EL ANZUELO AL AGUA",400,65,21,"#fff");text(c,"Tocá el agua para elegir dónde pescar",400,96,14,"#e7f8ff","center","500");}
+        if(a.phase==="wait"){text(c,"ESPERÁ LA PICADA...",400,65,21,"#fff");}
+        if(a.phase==="bite"){roundRect(c,300,35,200,48,18,"#f8c94b");text(c,"¡AHORA! RECOGÉ",400,66,17,"#523c12");}
+        if(a.phase==="caught"){text(c,"¡BUENA PESCA!",400,65,23,"#fff");}
+        roundRect(c,25,24,118,44,13,"#123c5caa");text(c,"PESCA "+a.round+"/3",84,52,14,"#fff");
+      }
+      const game=canvasGame(s,draw,{hint:"1) Tocá el agua para lanzar. 2) Cuando aparezca ¡AHORA!, tocá rápido para recoger.",down:(p,a)=>{if(a.phase==="cast"){a.hook={x:p.x,y:clamp(p.y,150,330)};a.phase="wait";a.fish.x=clamp(p.x+rnd(90,180),330,760);a.fish.y=clamp(p.y+rnd(-35,45),175,340);a.biteAt=performance.now()+rnd(1300,2700);setHint("¡Anzuelo en el agua! Esperá la señal y tocá cuando pique.");}else if(a.phase==="bite"){const elapsed=performance.now()-a.biteAt;if(elapsed<1500){addPoints(15);a.phase="caught";setHint("¡Pez atrapado! Preparando el siguiente lanzamiento.");a.round++;if(a.round>3){later(finish,800);}else later(()=>{a.phase="cast";setHint("Tocá el agua para lanzar otra vez.");},850);}else{a.phase="cast";a.miss++;feedback.textContent="¡Se escapó! Probá otra vez.";}}}});
+      const tick=()=>{if(!running||!game.canvas.isConnected)return;if(s.phase==="wait"&&performance.now()>=s.biteAt){s.phase="bite";s.biteAt=performance.now();sound(780);setHint("¡PICÓ! Tocá el agua ahora para recoger.");}if(s.phase==="bite"&&performance.now()-s.biteAt>1800){s.phase="cast";s.miss++;feedback.textContent="¡Se escapó el pez! Volvé a lanzar.";setHint("No llegaste a tiempo. Tocá el agua para intentar otra vez.");}s.fish.x+=s.fish.dir*.65;if(s.fish.x<330||s.fish.x>770)s.fish.dir*=-1;later(tick,90);};tick();
     }
     const colors=[["ROJO","#ed4052"],["AZUL","#1769e8"],["VERDE","#18a765"],["AMARILLO","#e9b83e"]];
     function startUno(){
-      let deck=[];for(let i=0;i<5;i++)deck.push({color:colors[Math.floor(Math.random()*4)],num:Math.floor(Math.random()*9)+1});
-      let top={color:colors[Math.floor(Math.random()*4)],num:Math.floor(Math.random()*9)+1};
-      function draw(){stage.innerHTML='<div class="uno-board"><div class="uno-top-label">CARTA CENTRAL</div><div class="uno-current" style="--card-color:'+top.color[1]+'">'+top.num+'<small>'+top.color[0]+'</small></div><p>Elegí una carta de tu mano:</p><div class="uno-hand">'+deck.map((c,i)=>'<button class="uno-choice" data-i="'+i+'" style="--card-color:'+c.color[1]+'">'+c.num+'<small>'+c.color[0]+'</small></button>').join("")+'</div></div>';
-        $$(".uno-choice").forEach(b=>b.onclick=()=>{const c=deck[+b.dataset.i];if(c.color===top.color||c.num===top.num){addPoints(10);top=c;deck.splice(+b.dataset.i,1);round++;if(round>=5){finish();return;}updateHud();draw();}else{feedback.textContent="No coincide. Probá con otro color o número.";sound(180);}});
+      const s={top:{color:1,num:7},hand:[],round:0,drag:-1,mouse:{x:0,y:0},moves:0};
+      const make=()=>({color:Math.floor(Math.random()*4),num:Math.floor(Math.random()*9)+1});
+      s.hand=Array.from({length:5},make);s.top=make();
+      function draw(c,a){
+        sceneBase(c,"#dceaff","#9eb8d8");c.fillStyle="#45658a";c.beginPath();c.moveTo(0,0);c.lineTo(800,0);c.lineTo(800,120);c.lineTo(0,175);c.fill();
+        c.save();c.translate(400,205);c.rotate(-.05);c.shadowColor="#0005";c.shadowBlur=18;c.shadowOffsetY=12;roundRect(c,-75,-105,150,210,18,a.top.color===0?"#ed4052":a.top.color===1?"#1769e8":a.top.color===2?"#18a765":"#e9b83e","#fff");c.restore();
+        text(c,"CARTA EN MESA",400,54,15,"#fff");
+        c.save();c.translate(400,210);c.rotate(-.05);text(c,String(a.top.num),0,12,65,"#fff");text(c,colors[a.top.color][0],0,55,12,"#fff");c.restore();
+        text(c,"ARRASTRÁ UNA CARTA QUE COINCIDA",400,335,17,"#193451");
+        a.hand.forEach((card,i)=>{const x=95+i*125,y=a.drag===i?a.mouse.y-55:370;const col=colors[card.color][1];c.save();c.translate(x,y);c.rotate((i-2)*.045);c.shadowColor="#0004";c.shadowBlur=10;c.shadowOffsetY=7;roundRect(c,-43,-58,86,116,12,col,"#fff");c.shadowBlur=0;text(c,String(card.num),0,13,35,"#fff");text(c,colors[card.color][0],0,39,9,"#fff");c.restore();});
+        roundRect(c,25,22,120,42,13,"#142b4ccc");text(c,"JUGADA "+(a.round+1)+"/5",85,49,13,"#fff");
       }
-      round=0;updateHud();draw();
+      const valid=i=>s.hand[i]&&(s.hand[i].color===s.top.color||s.hand[i].num===s.top.num);
+      canvasGame(s,draw,{hint:"Arrastrá una de tus cartas hasta la carta central. Coincidí por color o número.",down:(p,a)=>{a.drag=-1;for(let i=0;i<a.hand.length;i++){const x=95+i*125;if(p.x>x-48&&p.x<x+48&&p.y>300&&p.y<450){a.drag=i;a.mouse=p;break;}}},move:(p,a)=>{a.mouse=p;},up:(p,a)=>{if(a.drag<0)return;const i=a.drag;a.drag=-1;if(p.y<305){if(valid(i)){a.top=a.hand[i];a.hand.splice(i,1);a.hand.push(make());a.round++;addPoints(12);if(a.round>=5){later(finish,450);}else setHint("¡Buena combinación! Arrastrá la siguiente carta.");}else{feedback.textContent="Esa carta no coincide. Probá con el color o número correcto.";sound(160);}}}});
     }
     function startFootball(){
-      let goals=0;const dirs=["Izquierda","Centro","Derecha"];
-      function shoot(){stage.innerHTML='<div class="shootout"><div class="goal-net"><button data-dir="Izquierda">↖</button><button data-dir="Centro">↑</button><button data-dir="Derecha">↗</button><span class="keeper">🧤</span></div><p>¿Dónde pateás?</p><div class="shot-status">Goles: '+goals+' / 5</div></div>';
-        $$("[data-dir]").forEach(b=>b.onclick=()=>{const goalie=dirs[Math.floor(Math.random()*3)],hit=b.dataset.dir!==goalie;if(hit){goals++;addPoints(10);}else{feedback.textContent="¡El arquero la atajó!";sound(180);}round++;if(round>=5){finish();return;}updateHud();stage.querySelector(".shot-status").textContent="Goles: "+goals+" / 5";$$("[data-dir]").forEach(x=>x.disabled=true);later(shoot,650);});
-      }shoot();
+      const s={round:1,goals:0,ball:{x:400,y:390},drag:false,aim:{x:400,y:145},keeper:1,flight:0,result:"",last:0};
+      function draw(c,a){
+        sceneBase(c,"#b6edcf","#2b9b68");c.fillStyle="#267d50";c.beginPath();c.moveTo(0,205);c.lineTo(800,205);c.lineTo(800,450);c.lineTo(0,450);c.fill();
+        for(let i=0;i<7;i++){c.strokeStyle="#ffffff25";c.lineWidth=2;c.beginPath();c.moveTo(i*135,205);c.lineTo(i*135-100,450);c.stroke();}
+        c.save();c.shadowColor="#0004";c.shadowBlur=16;c.shadowOffsetY=8;roundRect(c,120,45,560,195,12,"#f7f9fc");c.restore();
+        c.strokeStyle="#8da4ba";c.lineWidth=4;for(let i=0;i<8;i++){c.beginPath();c.moveTo(140+i*75,52);c.lineTo(140+i*75,235);c.stroke();}for(let i=0;i<4;i++){c.beginPath();c.moveTo(125,70+i*48);c.lineTo(675,70+i*48);c.stroke();}
+        const gx=[220,400,580];ellipse(c,gx[a.keeper],200,42,15,"#294b6c");text(c,"🧤",gx[a.keeper],180,46);
+        if(a.drag){c.strokeStyle="#ffe28a";c.lineWidth=5;c.setLineDash([9,9]);c.beginPath();c.moveTo(a.ball.x,a.ball.y);c.lineTo(a.aim.x,a.aim.y);c.stroke();c.setLineDash([]);ellipse(c,a.aim.x,a.aim.y,9,9,"#ffe28a");}
+        ellipse(c,a.ball.x,a.ball.y+12,21,8,"#174a34aa");ellipse(c,a.ball.x,a.ball.y,17,17,"#fff");c.strokeStyle="#23384f";c.lineWidth=2;c.beginPath();c.moveTo(a.ball.x-8,a.ball.y-5);c.lineTo(a.ball.x+4,a.ball.y-8);c.lineTo(a.ball.x+10,a.ball.y+4);c.stroke();
+        roundRect(c,25,22,140,45,13,"#173e5dcc");text(c,"PENAL "+a.round+"/5",95,50,14,"#fff");text(c,"GOLES "+a.goals,400,286,20,"#fff");
+        if(a.result)text(c,a.result,400,320,17,"#fff");
+        text(c,"ARRASTRÁ LA PELOTA HACIA EL ARCO Y SOLTÁ",400,425,14,"#fff");
+      }
+      canvasGame(s,draw,{hint:"Arrastrá la pelota hacia una esquina del arco y soltá para patear. Cuanto más lejos apuntes, más potencia.",down:(p,a)=>{if(p.y>330&&p.y<440&&Math.abs(p.x-a.ball.x)<65){a.drag=true;a.aim=p;}},move:(p,a)=>{if(a.drag)a.aim=p;},up:(p,a)=>{if(!a.drag||a.flight)return;a.drag=false;const target=p.x<310?0:p.x>490?2:1;a.keeper=Math.floor(Math.random()*3);a.flight=1;const scored=target!==a.keeper&&p.y<250&&Math.abs(p.y-a.ball.y)>80;if(scored){a.goals++;addPoints(15);a.result="¡GOLAZO!";}else{a.result="¡ATAJÓ EL ARQUERO!";feedback.textContent="El arquero leyó tu remate.";sound(180);}a.round++;a.ball={x:400,y:390};if(a.round>5){later(finish,800);return;}later(()=>{a.flight=0;a.result="";a.keeper=1;setHint("Nuevo penal: arrastrá y soltá para patear.");},850);}});
     }
     function startHandball(){
-      let hits=0;function throwBall(){const keeper=Math.floor(Math.random()*3);stage.innerHTML='<div class="handball-stage"><div class="handball-goal">'+[0,1,2].map((v)=>'<button class="goal-zone '+(v===keeper?"keeper-zone":"")+'" data-zone="'+v+'">'+(v===keeper?"🧤":"🎯")+'</button>').join("")+'</div><p>Elegí un sector del arco:</p><strong>'+hits+' lanzamientos acertados</strong></div>';
-        $$(".goal-zone").forEach(b=>b.onclick=()=>{if(+b.dataset.zone!==keeper){hits++;addPoints(10);}else{feedback.textContent="¡El arquero llegó!";sound(180);}round++;if(round>=5){finish();return;}updateHud();later(throwBall,550);});
-      }throwBall();
+      const s={round:1,hits:0,keeper:1,drag:false,from:{x:400,y:385},to:{x:400,y:150},result:""};
+      function draw(c,a){
+        sceneBase(c,"#ffe4c4","#d88b55");c.fillStyle="#c47b49";c.beginPath();c.moveTo(0,250);c.lineTo(800,250);c.lineTo(800,450);c.lineTo(0,450);c.fill();
+        c.save();c.shadowColor="#0004";c.shadowBlur=15;c.shadowOffsetY=8;roundRect(c,90,35,620,240,22,"#f7fbff");c.restore();
+        c.strokeStyle="#a9c0d4";c.lineWidth=4;for(let i=0;i<9;i++){c.beginPath();c.moveTo(110+i*72,40);c.lineTo(110+i*72,265);c.stroke();}for(let i=0;i<5;i++){c.beginPath();c.moveTo(95,45+i*52);c.lineTo(705,45+i*52);c.stroke();}
+        const gx=[250,400,550];ellipse(c,gx[a.keeper],206,48,17,"#324a66");text(c,"🧤",gx[a.keeper],184,45);
+        ellipse(c,a.from.x,a.from.y+12,20,8,"#0003");ellipse(c,a.from.x,a.from.y,18,18,"#f7a84a");c.strokeStyle="#fff";c.lineWidth=3;c.beginPath();c.arc(a.from.x,a.from.y,11,0,TAU);c.stroke();
+        if(a.drag){c.strokeStyle="#fff4d6";c.lineWidth=5;c.setLineDash([8,8]);c.beginPath();c.moveTo(a.from.x,a.from.y);c.lineTo(a.to.x,a.to.y);c.stroke();c.setLineDash([]);}
+        roundRect(c,25,22,145,45,13,"#70421fcc");text(c,"LANZAMIENTO "+a.round+"/5",97,50,12,"#fff");text(c,"ACERTADOS "+a.hits,400,310,20,"#fff");if(a.result)text(c,a.result,400,345,17,"#fff");text(c,"DESLIZÁ LA PELOTA HACIA UN HUECO",400,425,14,"#fff");
+      }
+      canvasGame(s,draw,{hint:"Deslizá desde la pelota hacia un hueco del arco. El arquero cambiará de posición en cada lanzamiento.",down:(p,a)=>{if(p.y>320){a.drag=true;a.to=p;}},move:(p,a)=>{if(a.drag)a.to=p;},up:(p,a)=>{if(!a.drag)return;a.drag=false;const target=p.x<315?0:p.x>485?2:1;a.keeper=Math.floor(Math.random()*3);if(target!==a.keeper&&p.y<270&&Math.abs(p.y-a.from.y)>65){a.hits++;addPoints(18);a.result="¡LANZAMIENTO PERFECTO!";}else{a.result="¡EL ARQUERO LA BLOQUEÓ!";feedback.textContent="Buscá otro hueco en el arco.";sound(170);}a.round++;if(a.round>5){later(finish,700);return;}later(()=>{a.result="";setHint("¡Siguiente lanzamiento! Buscá el espacio libre.");},650);}});
     }
     function startPlant(){
-      let water=0,sun=0,care=0;function garden(){const growth=water+sun+care;const plant=growth>=6?"🌳":growth>=4?"🪴":growth>=2?"🌱":"🌰";stage.innerHTML='<div class="garden-game"><div class="garden-sky">☀️ <span>☁️</span></div><div class="garden-plant">'+plant+'</div><div class="garden-soil"></div><div class="garden-stats"><span>💧 '+water+'/2</span><span>☀️ '+sun+'/2</span><span>💚 '+care+'/2</span></div><div class="garden-actions"><button data-care="water" '+(water>=2?"disabled":"")+'>💧 Regar</button><button data-care="sun" '+(sun>=2?"disabled":"")+'>☀️ Dar sol</button><button data-care="care" '+(care>=2?"disabled":"")+'>💚 Cuidar</button></div></div>';
-        $$("[data-care]").forEach(b=>b.onclick=()=>{const k=b.dataset.care;if(k==="water")water++;if(k==="sun")sun++;if(k==="care")care++;addPoints(5);round=water+sun+care;updateHud();if(round>=6){points+=10;finish();return;}garden();});
-      }garden();round=0;updateHud();
+      const s={actions:0,water:0,sun:0,nutrients:0,drag:null,drop:{x:400,y:270},stage:0};
+      const tools=[{id:"water",x:165,label:"AGUA",emoji:"💧"},{id:"sun",x:325,label:"SOL",emoji:"☀️"},{id:"nutrients",x:485,label:"ABONO",emoji:"🌿"}];
+      function draw(c,a){
+        sceneBase(c,"#c6eeff","#65b98b");c.fillStyle="#78c9a0";c.beginPath();c.moveTo(0,280);c.quadraticCurveTo(400,190,800,280);c.lineTo(800,450);c.lineTo(0,450);c.fill();
+        ellipse(c,400,355,170,32,"#68482e");c.save();c.shadowColor="#0004";c.shadowBlur=15;c.shadowOffsetY=12;c.fillStyle="#d8894f";c.beginPath();c.moveTo(290,260);c.lineTo(510,260);c.lineTo(485,400);c.quadraticCurveTo(400,430,315,400);c.closePath();c.fill();c.restore();
+        c.fillStyle="#885a3b";c.beginPath();c.ellipse(400,265,110,25,0,0,TAU);c.fill();
+        const h=[0,35,75,115,155,190,225][Math.min(6,a.actions)];c.strokeStyle="#247c46";c.lineWidth=12;c.lineCap="round";c.beginPath();c.moveTo(400,265);c.lineTo(400,265-h);c.stroke();
+        for(let i=0;i<Math.min(6,a.actions);i++){const y=245-i*29;c.fillStyle=i%2?"#36a85f":"#4ecb79";c.beginPath();c.ellipse(400+(i%2?1:-1)*36,y,31,13,i%2?.4:-.4,0,TAU);c.fill();}
+        if(a.actions>=6){ellipse(c,400,265-h-15,17,17,"#f5cb51");}
+        tools.forEach(t=>{const active=a.drag===t.id;c.save();c.shadowColor="#0003";c.shadowBlur=active?18:8;c.shadowOffsetY=5;ellipse(c,t.x,95,42,42,active?"#fff":"#f5fbff");c.restore();text(c,t.emoji,t.x,108,35);text(c,t.label,t.x,155,11,"#174c38");});
+        roundRect(c,25,22,180,44,13,"#174c3dcc");text(c,"CUIDADOS "+a.actions+"/6",115,50,14,"#fff");text(c,"AGUA "+a.water+" · SOL "+a.sun+" · ABONO "+a.nutrients,400,430,14,"#fff");
+        if(a.drag){ellipse(c,a.drop.x,a.drop.y,27,27,"#fff9");text(c,tools.find(t=>t.id===a.drag)?.emoji||"✦",a.drop.x,a.drop.y+10,28);}
+      }
+      canvasGame(s,draw,{hint:"Arrastrá AGUA, SOL y ABONO hasta la maceta. Equilibrá los tres cuidados para hacer crecer tu planta.",down:(p,a)=>{const t=tools.find(t=>Math.hypot(p.x-t.x,p.y-95)<55);if(t){a.drag=t.id;a.drop=p;}},move:(p,a)=>{if(a.drag)a.drop=p;},up:(p,a)=>{if(!a.drag)return;const tool=a.drag;a.drag=null;if(p.x>275&&p.x<525&&p.y>190&&p.y<420){a[tool]++;a.actions++;addPoints(8);if(a.actions>=6){const balanced=Math.min(a.water,a.sun,a.nutrients);points+=balanced>=2?20:0;later(finish,700);}else setHint("¡Buen cuidado! Ahora elegí otro recurso para la planta.");}else setHint("Soltá el recurso sobre la maceta para usarlo.");}});
     }
     function startSwim(){
-      let strokes=0,last="",meter=0;function pool(){stage.innerHTML='<div class="pool-game"><div class="pool-track"><div class="pool-progress" style="width:'+meter+'%"></div><span class="swimmer">🏊</span></div><div class="pool-distance">'+meter+'% COMPLETADO</div><div class="swim-buttons"><button data-stroke="L">← BRAZADA IZQUIERDA</button><button data-stroke="R">BRAZADA DERECHA →</button></div><small>Alterná los lados para avanzar.</small></div>';
-        $$("[data-stroke]").forEach(b=>b.onclick=()=>{const side=b.dataset.stroke;if(side===last){feedback.textContent="¡Alterná los brazos!";sound(170);return;}last=side;strokes++;meter=Math.min(100,meter+20);addPoints(5);round=strokes;updateHud();if(meter>=100){points+=10;finish();return;}pool();});
-      }pool();
+      const s={strokes:0,last:"",meter:0,lastAt:0,combo:0,perfect:0};
+      function draw(c,a){
+        sceneBase(c,"#b9efff","#1688c1");c.fillStyle="#0877ae";c.beginPath();c.moveTo(0,135);c.lineTo(800,135);c.lineTo(800,450);c.lineTo(0,450);c.fill();
+        for(let i=0;i<9;i++){const x=(i*115+performance.now()*.035)%900-40;c.strokeStyle="#ffffff66";c.lineWidth=4;c.beginPath();c.ellipse(x,175+i%4*65,50,9,0,0,TAU);c.stroke();}
+        c.fillStyle="#ffffff55";c.fillRect(40,320,720,12);c.fillStyle="#ffe17b";c.fillRect(40,320,7.2*a.meter,12);
+        const x=55+6.85*a.meter,y=267+Math.sin(performance.now()/180)*8;ellipse(c,x,y+38,45,12,"#064e7a88");text(c,"🏊",x,y+25,60);
+        text(c,"META",745,300,15,"#fff");roundRect(c,25,22,150,44,13,"#07557dcc");text(c,"BRAZADAS "+a.strokes+"/10",100,50,13,"#fff");
+        text(c,a.last==="L"?"IZQUIERDA":"DERECHA",400,100,14,"#e8fbff");
+        text(c,"A / ←",300,405,20,"#fff");text(c,"D / →",500,405,20,"#fff");
+        text(c,"RITMO "+a.combo+"x",400,375,16,"#fff");
+      }
+      function stroke(side,a){if(!running||a.meter>=100)return;if(side===a.last){feedback.textContent="¡Alterná los brazos!";sound(150);return;}const now=performance.now(),gap=a.lastAt?now-a.lastAt:500;if(gap<170){feedback.textContent="¡No tan rápido! Buscá el ritmo.";return;}a.combo=gap<800?a.combo+1:1;a.last=side;a.lastAt=now;a.strokes++;a.meter=Math.min(100,a.meter+10);addPoints(a.combo>=3?8:5);if(a.meter>=100){points+=15;later(finish,500);}else setHint("¡Bien! Alterná al otro brazo. También podés usar A y D o ← y →.");}
+      canvasGame(s,draw,{hint:"Nadá alternando A/D o ←/→. También podés deslizar a izquierda y derecha sobre el agua. ¡Mantené el ritmo!",down:(p,a)=>{a.touchX=p.x;},up:(p,a)=>{if(Math.abs(p.x-a.touchX)>25)stroke(p.x<a.touchX?"L":"R",a);},key:(k,a)=>{if(k==="a"||k==="arrowleft")stroke("L",a);if(k==="d"||k==="arrowright")stroke("R",a);}});
     }
-    const questions=[
-      ["¿Cuál es la capital de Argentina?",["Buenos Aires","Córdoba","Rosario"],0],
-      ["¿En qué continente está Egipto?",["Europa","África","Asia"],1],
-      ["¿Cuál es el océano más grande?",["Atlántico","Índico","Pacífico"],2],
-      ["¿Qué país tiene forma de bota?",["Italia","Chile","Japón"],0],
-      ["¿Cuál es la montaña más alta del mundo?",["Aconcagua","Everest","Kilimanjaro"],1],
-      ["¿Cuál es la capital de Brasil?",["Río de Janeiro","Brasilia","São Paulo"],1],
-      ["¿En qué continente está Japón?",["Asia","Oceanía","Europa"],0]
+    const geoQuestions=[
+      {q:"Encontrá ARGENTINA en Sudamérica",answer:0,labels:["ARGENTINA","EGIPTO","JAPÓN"]},
+      {q:"¿Dónde está EGIPTO?",answer:1,labels:["CANADÁ","EGIPTO","INDIA"]},
+      {q:"Tocá JAPÓN en el mapa",answer:2,labels:["BRASIL","ESPAÑA","JAPÓN"]},
+      {q:"Ubicá AUSTRALIA",answer:2,labels:["MÉXICO","NORUEGA","AUSTRALIA"]},
+      {q:"¿Dónde está CANADÁ?",answer:0,labels:["CANADÁ","CHILE","CHINA"]}
     ];
-    function startGeo(){let qs=[...questions].sort(()=>Math.random()-.5).slice(0,5),idx=0;function ask(){const q=qs[idx];stage.innerHTML='<div class="geo-question"><span class="question-count">PREGUNTA '+(idx+1)+' DE 5</span><h3>'+q[0]+'</h3><div class="geo-options">'+q[1].map((a,i)=>'<button data-answer="'+i+'">'+a+'</button>').join("")+'</div></div>';
-        $$("[data-answer]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.answer===q[2];if(ok)addPoints(10);else feedback.textContent="¡No pasa nada! La respuesta era "+q[1][q[2]]+".";idx++;round=idx;updateHud();if(idx>=5){finish();return;}later(ask,650);});
-      }ask();
+    function startGeo(){
+      const s={index:0,correct:0,flash:-1,flashAt:0};
+      function draw(c,a){
+        sceneBase(c,"#d5e9ff","#9db9d9");roundRect(c,20,18,760,410,25,"#eff7ff");
+        text(c,"MAPA INTERACTIVO · BUSCÁ EL LUGAR",400,55,17,"#294c73");
+        const blobs=[{x:205,y:155,rx:95,ry:55,rot:-.5},{x:275,y:275,rx:48,ry:95,rot:-.25},{x:430,y:155,rx:70,ry:48,rot:.1},{x:500,y:240,rx:55,ry:90,rot:.25},{x:635,y:310,rx:75,ry:45,rot:.2},{x:600,y:125,rx:40,ry:25,rot:0}];
+        blobs.forEach((b,i)=>{c.save();c.translate(b.x,b.y);c.rotate(b.rot);ellipse(c,0,0,b.rx,b.ry,i===a.flash?"#f6c653":"#61ad83");c.strokeStyle="#e9fff1";c.lineWidth=3;c.beginPath();c.ellipse(0,0,b.rx,b.ry,0,0,TAU);c.stroke();c.restore();});
+        text(c,"AMÉRICA",210,100,13,"#406c88");text(c,"EUROPA / ÁFRICA",465,100,12,"#406c88");text(c,"ASIA",630,190,13,"#406c88");text(c,"OCEANÍA",640,380,12,"#406c88");
+        const q=geoQuestions[a.index];text(c,"MISIÓN "+(a.index+1)+" / 5",400,385,13,"#1769e8");text(c,q.q,400,415,17,"#17304e");
+        if(a.flash>=0&&performance.now()-a.flashAt<500){roundRect(c,300,175,200,52,16,a.flash===q.answer?"#20a568":"#e34b5d");text(c,a.flash===q.answer?"¡CORRECTO!":"¡SEGUÍ EXPLORANDO!",400,208,16,"#fff");}
+      }
+      canvasGame(s,draw,{hint:"Tocá el continente correcto en el mapa. Cada misión te pide localizar un país o región.",down:(p,a)=>{if(a.index>=geoQuestions.length)return;let choice;if(p.x<340)choice=0;else if(p.x<565)choice=1;else choice=2;const q=geoQuestions[a.index];a.flash=choice;a.flashAt=performance.now();if(choice===q.answer){a.correct++;addPoints(15);}else{feedback.textContent="¡Buen intento! Seguí explorando el mapa.";sound(170);}a.index++;round=a.index;updateHud();if(a.index>=5){if(a.correct===5)points+=15;later(finish,750);}else{setHint("Misión "+(a.index+1)+": "+geoQuestions[a.index].q);}}});
     }
-    const peChallenges=[["Hacé 5 saltos suaves","🦘"],["Tocá tus hombros 8 veces","🙌"],["Mantené el equilibrio 5 segundos","🧍"],["Hacé 5 sentadillas controladas","🏃"]];
-    function startPE(){let idx=0;function challenge(){const c=peChallenges[idx];stage.innerHTML='<div class="pe-challenge"><div>'+c[1]+'</div><h3>'+c[0]+'</h3><p>Cuando termines, confirmá el desafío.</p><button class="action-game-btn" id="donePE">¡LO HICE!</button></div>';$("#donePE").onclick=()=>{addPoints(10);idx++;round=idx;updateHud();if(idx>=4){finish();return;}challenge();};}challenge();}
+    const peMoves=["arrowleft","arrowright","arrowup","arrowdown"];
+    function startPE(){
+      const s={round:0,step:0,sequence:[],flash:"",flashAt:0,streak:0};
+      const icons={arrowleft:"←",arrowright:"→",arrowup:"↑",arrowdown:"↓"};
+      function next(){s.sequence=Array.from({length:3+s.round%2},()=>peMoves[Math.floor(Math.random()*4)]);s.step=0;s.flash="";setHint("Seguí la secuencia usando flechas del teclado o deslizando en la dirección indicada.");}
+      function draw(c,a){
+        sceneBase(c,"#fff0bf","#d8a94b");c.fillStyle="#e5b95e";c.beginPath();c.moveTo(0,250);c.lineTo(800,250);c.lineTo(800,450);c.lineTo(0,450);c.fill();
+        c.save();c.shadowColor="#0003";c.shadowBlur=18;c.shadowOffsetY=8;roundRect(c,90,65,620,270,25,"#fffaf0");c.restore();
+        text(c,"SECUENCIA "+(a.round+1)+" / 4",400,105,16,"#8d6723");
+        a.sequence.forEach((k,i)=>{const x=245+i*105,active=i===a.step;c.save();c.shadowColor="#0003";c.shadowBlur=active?15:4;c.shadowOffsetY=5;roundRect(c,x-37,145,74,82,17,active?"#1769e8":i<a.step?"#1ba66b":"#dce5ed");c.restore();text(c,icons[k],x,201,42,"#fff");});
+        text(c,"PROGRESO",400,285,13,"#8d6723");roundRect(c,250,300,300,13,7,"#e7dfce");roundRect(c,250,300,300*a.step/a.sequence.length,13,7,"#18a765");
+        text(c,"←  →  ↑  ↓",400,390,28,"#76561d");text(c,"USÁ LAS FLECHAS O DESLIZÁ",400,425,12,"#76561d");
+        if(a.flash)text(c,a.flash,400,250,18,a.flash==="¡PERFECTO!"?"#18a765":"#ed4052");
+      }
+      function move(k,a){if(!running)return;if(k!==a.sequence[a.step]){a.streak=0;a.flash="¡ESA NO ERA!";feedback.textContent="Mirá la secuencia y probá de nuevo.";sound(160);return;}a.step++;a.streak++;a.flash="¡BIEN!";sound(500+a.step*100);if(a.step>=a.sequence.length){addPoints(15+a.streak*2);a.round++;round=a.round;updateHud();if(a.round>=4){points+=10;later(finish,500);}else{next();}}}
+      next();canvasGame(s,draw,{hint:"Memorizá la secuencia y repetila con las flechas del teclado o deslizando sobre el escenario.",key:(k,a)=>{if(peMoves.includes(k))move(k,a);},down:(p,a)=>{a.touch={x:p.x,y:p.y};},up:(p,a)=>{if(!a.touch)return;const dx=p.x-a.touch.x,dy=p.y-a.touch.y;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;move(Math.abs(dx)>Math.abs(dy)?(dx<0?"arrowleft":"arrowright"):(dy<0?"arrowup":"arrowdown"),a);}});
+    }
     function closeGame(){clearTimers();running=false;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");current=null;}
     function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400);}
     $$("[data-game]").forEach(b=>b.addEventListener("click",()=>openGame(b.dataset.game)));
