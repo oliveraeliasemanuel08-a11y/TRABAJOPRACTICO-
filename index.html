@@ -234,7 +234,7 @@
     function startUno(){
       const s={top:{color:1,num:7},hand:[],round:0,drag:-1,mouse:{x:0,y:0},moves:0};
       const make=()=>({color:Math.floor(Math.random()*4),num:Math.floor(Math.random()*9)+1});
-      s.hand=Array.from({length:5},make);s.top=make();round=0;updateHud();
+      s.hand=Array.from({length:5},make);s.top=make();s.hand[0]={color:s.top.color,num:Math.floor(Math.random()*9)+1};round=0;updateHud();
       function draw(c,a){
         sceneBase(c,"#dceaff","#9eb8d8");c.fillStyle="#45658a";c.beginPath();c.moveTo(0,0);c.lineTo(800,0);c.lineTo(800,120);c.lineTo(0,175);c.fill();
         c.save();c.translate(400,205);c.rotate(-.05);c.shadowColor="#0005";c.shadowBlur=18;c.shadowOffsetY=12;roundRect(c,-75,-105,150,210,18,a.top.color===0?"#ed4052":a.top.color===1?"#1769e8":a.top.color===2?"#18a765":"#e9b83e","#fff");c.restore();
@@ -245,7 +245,7 @@
         roundRect(c,25,22,120,42,13,"#142b4ccc");text(c,"JUGADA "+(a.round+1)+"/5",85,49,13,"#fff");
       }
       const valid=i=>s.hand[i]&&(s.hand[i].color===s.top.color||s.hand[i].num===s.top.num);
-      canvasGame(s,draw,{hint:"Arrastrá una de tus cartas hasta la carta central. Coincidí por color o número.",down:(p,a)=>{a.drag=-1;for(let i=0;i<a.hand.length;i++){const x=95+i*125;if(p.x>x-48&&p.x<x+48&&p.y>300&&p.y<450){a.drag=i;a.mouse=p;break;}}},move:(p,a)=>{a.mouse=p;},up:(p,a)=>{if(a.drag<0)return;const i=a.drag;a.drag=-1;if(p.y<305){if(valid(i)){a.top=a.hand[i];a.hand.splice(i,1);a.hand.push(make());a.round++;round=a.round;updateHud();addPoints(12);if(a.round>=5){later(finish,450);}else setHint("¡Buena combinación! Arrastrá la siguiente carta.");}else{feedback.textContent="Esa carta no coincide. Probá con el color o número correcto.";sound(160);}}}});
+      canvasGame(s,draw,{hint:"Arrastrá una de tus cartas hasta la carta central. Coincidí por color o número.",down:(p,a)=>{a.drag=-1;for(let i=0;i<a.hand.length;i++){const x=95+i*125;if(p.x>x-48&&p.x<x+48&&p.y>300&&p.y<450){a.drag=i;a.mouse=p;break;}}},move:(p,a)=>{a.mouse=p;},up:(p,a)=>{if(a.drag<0)return;const i=a.drag;a.drag=-1;if(p.y<305){if(valid(i)){a.top=a.hand[i];a.hand.splice(i,1);a.hand.push(make());if(!a.hand.some(c=>c.color===a.top.color||c.num===a.top.num))a.hand[0]={color:a.top.color,num:Math.floor(Math.random()*9)+1};a.round++;round=a.round;updateHud();addPoints(12);if(a.round>=5){later(finish,450);}else setHint("¡Buena combinación! Arrastrá la siguiente carta.");}else{feedback.textContent="Esa carta no coincide. Probá con el color o número correcto.";sound(160);}}}});
     }
     function startFootball(){
       const s={round:1,goals:0,ball:{x:400,y:390},drag:false,aim:{x:400,y:145},keeper:1,flight:0,result:"",last:0};
@@ -276,7 +276,7 @@
         if(a.drag){c.strokeStyle="#fff4d6";c.lineWidth=5;c.setLineDash([8,8]);c.beginPath();c.moveTo(a.from.x,a.from.y);c.lineTo(a.to.x,a.to.y);c.stroke();c.setLineDash([]);}
         roundRect(c,25,22,145,45,13,"#70421fcc");text(c,"LANZAMIENTO "+a.round+"/5",97,50,12,"#fff");text(c,"ACERTADOS "+a.hits,400,310,20,"#fff");if(a.result)text(c,a.result,400,345,17,"#fff");text(c,"DESLIZÁ LA PELOTA HACIA UN HUECO",400,425,14,"#fff");
       }
-      canvasGame(s,draw,{hint:"Deslizá desde la pelota hacia un hueco del arco. El arquero cambiará de posición en cada lanzamiento.",down:(p,a)=>{if(p.y>320){a.drag=true;a.to=p;}},move:(p,a)=>{if(a.drag)a.to=p;},up:(p,a)=>{if(!a.drag)return;a.drag=false;const target=p.x<315?0:p.x>485?2:1;a.keeper=Math.floor(Math.random()*3);if(target!==a.keeper&&p.y<270&&Math.abs(p.y-a.from.y)>65){a.hits++;addPoints(18);a.result="¡LANZAMIENTO PERFECTO!";}else{a.result="¡EL ARQUERO LA BLOQUEÓ!";feedback.textContent="Buscá otro hueco en el arco.";sound(170);}a.round++;if(a.round>5){later(finish,700);return;}later(()=>{a.result="";setHint("¡Siguiente lanzamiento! Buscá el espacio libre.");},650);}});
+      canvasGame(s,draw,{hint:"Deslizá desde la pelota hacia un hueco del arco. El arquero cambiará de posición en cada lanzamiento.",down:(p,a)=>{if(p.y>320){a.drag=true;a.to=p;}},move:(p,a)=>{if(a.drag)a.to=p;},up:(p,a)=>{if(!a.drag)return;a.drag=false;const target=p.x<315?0:p.x>485?2:1;a.keeper=Math.floor(Math.random()*3);if(target!==a.keeper&&p.y<270&&Math.abs(p.y-a.from.y)>65){a.hits++;addPoints(18);a.result="¡LANZAMIENTO PERFECTO!";}else{a.result="¡EL ARQUERO LA BLOQUEÓ!";feedback.textContent="Buscá otro hueco en el arco.";sound(170);}a.round++;round=a.round;updateHud();if(a.round>5){later(finish,700);return;}later(()=>{a.result="";setHint("¡Siguiente lanzamiento! Buscá el espacio libre.");},650);}});
     }
     function startPlant(){
       const s={actions:0,water:0,sun:0,nutrients:0,drag:null,drop:{x:400,y:270},stage:0};
