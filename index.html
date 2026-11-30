@@ -319,7 +319,7 @@
       {q:"¿Dónde está CANADÁ?",answer:0,labels:["CANADÁ","CHILE","CHINA"]}
     ];
     function startGeo(){
-      const s={index:0,correct:0,flash:-1,flashAt:0};
+      const s={index:0,correct:0,flash:-1,flashAt:0,streak:0};
       round=0;updateHud();
       function draw(c,a){
         sceneBase(c,"#d5e9ff","#9db9d9");roundRect(c,20,18,760,410,25,"#eff7ff");
@@ -330,24 +330,24 @@
         const q=geoQuestions[a.index];text(c,"MISIÓN "+(a.index+1)+" / 5",400,385,13,"#1769e8");text(c,q.q,400,415,17,"#17304e");
         if(a.flash>=0&&performance.now()-a.flashAt<500){roundRect(c,300,175,200,52,16,a.flash===q.answer?"#20a568":"#e34b5d");text(c,a.flash===q.answer?"¡CORRECTO!":"¡SEGUÍ EXPLORANDO!",400,208,16,"#fff");}
       }
-      canvasGame(s,draw,{hint:"Tocá el continente correcto en el mapa. Cada misión te pide localizar un país o región.",down:(p,a)=>{if(a.index>=geoQuestions.length)return;let choice;if(p.x<340)choice=0;else if(p.x<565)choice=1;else choice=2;const q=geoQuestions[a.index];a.flash=choice;a.flashAt=performance.now();if(choice===q.answer){a.correct++;addPoints(15);}else{feedback.textContent="¡Buen intento! Seguí explorando el mapa.";sound(170);}a.index++;round=a.index;updateHud();if(a.index>=5){if(a.correct===5)points+=15;later(finish,750);}else{setHint("Misión "+(a.index+1)+": "+geoQuestions[a.index].q);}}});
+      canvasGame(s,draw,{hint:"Tocá el continente correcto en el mapa. Cada misión te pide localizar un país o región.",down:(p,a)=>{if(a.index>=geoQuestions.length)return;let choice;if(p.x<340)choice=0;else if(p.x<565)choice=1;else choice=2;const q=geoQuestions[a.index];a.flash=choice;a.flashAt=performance.now();if(choice===q.answer){a.correct++;a.streak++;addPoints(15+Math.min(10,a.streak*2));feedback.textContent=a.streak>=3?"¡Racha geográfica! "+a.streak+" aciertos seguidos.":"¡Correcto! "+a.streak+" acierto(s) seguido(s).";}else{a.streak=0;feedback.textContent="¡Buen intento! La zona correcta era "+q.labels[q.answer]+". Seguí explorando.";sound(170);}a.index++;round=a.index;updateHud();if(a.index>=5){if(a.correct===5)points+=15;later(finish,750);}else{setHint("Misión "+(a.index+1)+": "+geoQuestions[a.index].q);}}});
     }
     const peMoves=["arrowleft","arrowright","arrowup","arrowdown"];
     function startPE(){
-      const s={round:0,step:0,sequence:[],flash:"",flashAt:0,streak:0};
+      const s={round:0,step:0,sequence:[],flash:"",flashAt:0,streak:0,errors:0};
       const icons={arrowleft:"←",arrowright:"→",arrowup:"↑",arrowdown:"↓"};
       round=0;updateHud();
-      function next(){s.sequence=Array.from({length:3+s.round%2},()=>peMoves[Math.floor(Math.random()*4)]);s.step=0;s.flash="";setHint("Seguí la secuencia usando flechas del teclado o deslizando en la dirección indicada.");}
+      function next(){s.sequence=Array.from({length:4+s.round},()=>peMoves[Math.floor(Math.random()*4)]);s.step=0;s.flash="";setHint("Nivel "+(s.round+1)+": completá "+s.sequence.length+" movimientos. Cada error reduce la recompensa.");}
       function draw(c,a){
         sceneBase(c,"#fff0bf","#d8a94b");c.fillStyle="#e5b95e";c.beginPath();c.moveTo(0,250);c.lineTo(800,250);c.lineTo(800,450);c.lineTo(0,450);c.fill();
         c.save();c.shadowColor="#0003";c.shadowBlur=18;c.shadowOffsetY=8;roundRect(c,90,65,620,270,25,"#fffaf0");c.restore();
         text(c,"SECUENCIA "+(a.round+1)+" / 4",400,105,16,"#8d6723");
-        a.sequence.forEach((k,i)=>{const x=245+i*105,active=i===a.step;c.save();c.shadowColor="#0003";c.shadowBlur=active?15:4;c.shadowOffsetY=5;roundRect(c,x-37,145,74,82,17,active?"#1769e8":i<a.step?"#1ba66b":"#dce5ed");c.restore();text(c,icons[k],x,201,42,"#fff");});
+        a.sequence.forEach((k,i)=>{const spacing=Math.min(105,500/a.sequence.length),x=400+(i-(a.sequence.length-1)/2)*spacing,active=i===a.step;c.save();c.shadowColor="#0003";c.shadowBlur=active?15:4;c.shadowOffsetY=5;roundRect(c,x-37,145,74,82,17,active?"#1769e8":i<a.step?"#1ba66b":"#dce5ed");c.restore();text(c,icons[k],x,201,42,"#fff");});
         text(c,"PROGRESO",400,285,13,"#8d6723");roundRect(c,250,300,300,13,7,"#e7dfce");roundRect(c,250,300,300*a.step/a.sequence.length,13,7,"#18a765");
         text(c,"←  →  ↑  ↓",400,390,28,"#76561d");text(c,"USÁ LAS FLECHAS O DESLIZÁ",400,425,12,"#76561d");
         if(a.flash)text(c,a.flash,400,250,18,a.flash==="¡PERFECTO!"?"#18a765":"#ed4052");
       }
-      function move(k,a){if(!running)return;if(k!==a.sequence[a.step]){a.streak=0;a.flash="¡ESA NO ERA!";feedback.textContent="Mirá la secuencia y probá de nuevo.";sound(160);return;}a.step++;a.streak++;a.flash="¡BIEN!";sound(500+a.step*100);if(a.step>=a.sequence.length){addPoints(15+a.streak*2);a.round++;round=a.round;updateHud();if(a.round>=4){points+=10;later(finish,500);}else{next();}}}
+      function move(k,a){if(!running)return;if(k!==a.sequence[a.step]){a.streak=0;a.errors++;a.flash="¡ESA NO ERA!";feedback.textContent="Movimiento incorrecto. Errores acumulados: "+a.errors+".";sound(160);return;}a.step++;a.streak++;a.flash="¡BIEN!";sound(500+a.step*100);if(a.step>=a.sequence.length){addPoints(Math.max(8,15+a.streak*2-a.errors*2));a.errors=0;a.round++;round=a.round;updateHud();if(a.round>=4){points+=10;later(finish,500);}else{next();}}}
       next();canvasGame(s,draw,{hint:"Memorizá la secuencia y repetila con las flechas del teclado o deslizando sobre el escenario.",key:(k,a)=>{if(peMoves.includes(k))move(k,a);},down:(p,a)=>{a.touch={x:p.x,y:p.y};},up:(p,a)=>{if(!a.touch)return;const dx=p.x-a.touch.x,dy=p.y-a.touch.y;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;move(Math.abs(dx)>Math.abs(dy)?(dx<0?"arrowleft":"arrowright"):(dy<0?"arrowup":"arrowdown"),a);}});
     }
     function closeGame(){clearTimers();running=false;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");current=null;}
