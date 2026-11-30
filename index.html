@@ -210,7 +210,7 @@
       c.restore();
     }
     function startFishing(){
-      const s={round:1,phase:"cast",hook:{x:405,y:205},fish:{x:620,y:250,dir:-1},biteAt:0,score:0,casts:0,miss:0};
+      const s={round:1,phase:"cast",hook:{x:405,y:205},fish:{x:620,y:250,dir:-1},biteAt:0,score:0,casts:0,miss:0,window:1600};
       function draw(c,a){
         sceneBase(c,"#a9e8ff","#0878a8");
         for(let i=0;i<9;i++){c.strokeStyle="rgba(255,255,255,.22)";c.lineWidth=3;c.beginPath();c.ellipse((i*117+performance.now()*.025)%900-40,260+i%3*48,70,9,0,0,TAU);c.stroke();}
@@ -228,24 +228,24 @@
       }
       round=1;updateHud();
       const game=canvasGame(s,draw,{hint:"1) Tocá el agua para lanzar. 2) Cuando aparezca ¡AHORA!, tocá rápido para recoger.",down:(p,a)=>{if(a.phase==="cast"){a.hook={x:p.x,y:clamp(p.y,150,330)};a.phase="wait";a.fish.x=clamp(p.x+rnd(90,180),330,760);a.fish.y=clamp(p.y+rnd(-35,45),175,340);a.biteAt=performance.now()+rnd(1300,2700);setHint("¡Anzuelo en el agua! Esperá la señal y tocá cuando pique.");}else if(a.phase==="bite"){const elapsed=performance.now()-a.biteAt;if(elapsed<1500){addPoints(15);a.phase="caught";setHint("¡Pez atrapado! Preparando el siguiente lanzamiento.");a.round++;round=a.round;updateHud();if(a.round>3){later(finish,800);}else later(()=>{a.phase="cast";setHint("Tocá el agua para lanzar otra vez.");},850);}else{a.phase="cast";a.miss++;feedback.textContent="¡Se escapó! Probá otra vez.";}}}});
-      const tick=()=>{if(!running||!game.canvas.isConnected)return;if(s.phase==="wait"&&performance.now()>=s.biteAt){s.phase="bite";s.biteAt=performance.now();sound(780);setHint("¡PICÓ! Tocá el agua ahora para recoger.");}if(s.phase==="bite"&&performance.now()-s.biteAt>1800){s.phase="cast";s.miss++;feedback.textContent="¡Se escapó el pez! Volvé a lanzar.";setHint("No llegaste a tiempo. Tocá el agua para intentar otra vez.");}s.fish.x+=s.fish.dir*.65;if(s.fish.x<330||s.fish.x>770)s.fish.dir*=-1;later(tick,90);};tick();
+      const tick=()=>{if(!running||!game.canvas.isConnected)return;if(s.phase==="wait"&&performance.now()>=s.biteAt){s.phase="bite";s.biteAt=performance.now();sound(780);setHint("¡PICÓ! Tocá el agua ahora para recoger.");}if(s.phase==="bite"&&performance.now()-s.biteAt>s.window){s.phase="cast";s.miss++;s.window=Math.max(850,1600-s.miss*180);feedback.textContent="¡Se escapó el pez! Intentos fallidos: "+s.miss+"/3.";setHint("No llegaste a tiempo. Te quedan "+Math.max(0,3-s.miss)+" oportunidades.");if(s.miss>=3){later(finish,500);return;}}s.fish.x+=s.fish.dir*.65;if(s.fish.x<330||s.fish.x>770)s.fish.dir*=-1;later(tick,90);};tick();
     }
     const colors=[["ROJO","#ed4052"],["AZUL","#1769e8"],["VERDE","#18a765"],["AMARILLO","#e9b83e"]];
     function startUno(){
-      const s={top:{color:1,num:7},hand:[],round:0,drag:-1,mouse:{x:0,y:0},moves:0};
+      const s={top:{color:1,num:7},hand:[],botHand:[],round:0,drag:-1,mouse:{x:0,y:0},moves:0,botPlays:0};
       const make=()=>({color:Math.floor(Math.random()*4),num:Math.floor(Math.random()*9)+1});
-      s.hand=Array.from({length:5},make);s.top=make();s.hand[0]={color:s.top.color,num:Math.floor(Math.random()*9)+1};round=0;updateHud();
+      s.hand=Array.from({length:5},make);s.botHand=Array.from({length:5},make);s.top=make();s.hand[0]={color:s.top.color,num:Math.floor(Math.random()*9)+1};round=0;updateHud();
       function draw(c,a){
         sceneBase(c,"#dceaff","#9eb8d8");c.fillStyle="#45658a";c.beginPath();c.moveTo(0,0);c.lineTo(800,0);c.lineTo(800,120);c.lineTo(0,175);c.fill();
         c.save();c.translate(400,205);c.rotate(-.05);c.shadowColor="#0005";c.shadowBlur=18;c.shadowOffsetY=12;roundRect(c,-75,-105,150,210,18,a.top.color===0?"#ed4052":a.top.color===1?"#1769e8":a.top.color===2?"#18a765":"#e9b83e","#fff");c.restore();
-        text(c,"CARTA EN MESA",400,54,15,"#fff");
+        text(c,"CARTA EN MESA",400,54,15,"#fff");text(c,"RIVAL: "+a.botHand.length+" cartas",680,54,12,"#fff");
         c.save();c.translate(400,210);c.rotate(-.05);text(c,String(a.top.num),0,12,65,"#fff");text(c,colors[a.top.color][0],0,55,12,"#fff");c.restore();
         text(c,"ARRASTRÁ UNA CARTA QUE COINCIDA",400,335,17,"#193451");
         a.hand.forEach((card,i)=>{const x=95+i*125,y=a.drag===i?a.mouse.y-55:370;const col=colors[card.color][1];c.save();c.translate(x,y);c.rotate((i-2)*.045);c.shadowColor="#0004";c.shadowBlur=10;c.shadowOffsetY=7;roundRect(c,-43,-58,86,116,12,col,"#fff");c.shadowBlur=0;text(c,String(card.num),0,13,35,"#fff");text(c,colors[card.color][0],0,39,9,"#fff");c.restore();});
         roundRect(c,25,22,120,42,13,"#142b4ccc");text(c,"JUGADA "+(a.round+1)+"/5",85,49,13,"#fff");
       }
       const valid=i=>s.hand[i]&&(s.hand[i].color===s.top.color||s.hand[i].num===s.top.num);
-      canvasGame(s,draw,{hint:"Arrastrá una de tus cartas hasta la carta central. Coincidí por color o número.",down:(p,a)=>{a.drag=-1;for(let i=0;i<a.hand.length;i++){const x=95+i*125;if(p.x>x-48&&p.x<x+48&&p.y>300&&p.y<450){a.drag=i;a.mouse=p;break;}}},move:(p,a)=>{a.mouse=p;},up:(p,a)=>{if(a.drag<0)return;const i=a.drag;a.drag=-1;if(p.y<305){if(valid(i)){a.top=a.hand[i];a.hand.splice(i,1);a.hand.push(make());if(!a.hand.some(c=>c.color===a.top.color||c.num===a.top.num))a.hand[0]={color:a.top.color,num:Math.floor(Math.random()*9)+1};a.round++;round=a.round;updateHud();addPoints(12);if(a.round>=5){later(finish,450);}else setHint("¡Buena combinación! Arrastrá la siguiente carta.");}else{feedback.textContent="Esa carta no coincide. Probá con el color o número correcto.";sound(160);}}}});
+      canvasGame(s,draw,{hint:"Arrastrá una de tus cartas hasta la carta central. Coincidí por color o número.",down:(p,a)=>{a.drag=-1;for(let i=0;i<a.hand.length;i++){const x=95+i*125;if(p.x>x-48&&p.x<x+48&&p.y>300&&p.y<450){a.drag=i;a.mouse=p;break;}}},move:(p,a)=>{a.mouse=p;},up:(p,a)=>{if(a.drag<0)return;const i=a.drag;a.drag=-1;if(p.y<305){if(valid(i)){a.top=a.hand[i];a.hand.splice(i,1);a.hand.push(make());if(!a.hand.some(c=>c.color===a.top.color||c.num===a.top.num))a.hand[0]={color:a.top.color,num:Math.floor(Math.random()*9)+1};a.round++;round=a.round;updateHud();addPoints(12);const botIndex=a.botHand.findIndex(card=>card.color===a.top.color||card.num===a.top.num);if(botIndex>=0){a.top=a.botHand.splice(botIndex,1)[0];a.botPlays++;if(a.botHand.length===0)a.botHand.push(make());feedback.textContent="El rival jugó. ¡Te toca responder!";}else{a.botHand.push(make());feedback.textContent="El rival no tenía combinación y robó una carta.";addPoints(3);}if(a.round>=5){if(a.hand.length<a.botHand.length)addPoints(10);later(finish,450);}else setHint("¡Turno del rival resuelto! Jugá una carta que coincida con la nueva mesa.");}else{feedback.textContent="Esa carta no coincide. Probá con el color o número correcto.";sound(160);}}}});
     }
     function startFootball(){
       const s={round:1,goals:0,ball:{x:400,y:390},drag:false,aim:{x:400,y:145},keeper:1,flight:0,result:"",last:0};
@@ -262,7 +262,7 @@
         if(a.result)text(c,a.result,400,320,17,"#fff");
         text(c,"ARRASTRÁ LA PELOTA HACIA EL ARCO Y SOLTÁ",400,425,14,"#fff");
       }
-      canvasGame(s,draw,{hint:"Arrastrá la pelota hacia una esquina del arco y soltá para patear. Cuanto más lejos apuntes, más potencia.",down:(p,a)=>{if(p.y>330&&p.y<440&&Math.abs(p.x-a.ball.x)<65){a.drag=true;a.aim=p;}},move:(p,a)=>{if(a.drag)a.aim=p;},up:(p,a)=>{if(!a.drag||a.flight)return;a.drag=false;const target=p.x<310?0:p.x>490?2:1;a.keeper=Math.floor(Math.random()*3);a.flight=1;const scored=target!==a.keeper&&p.y<250&&Math.abs(p.y-a.ball.y)>80;if(scored){a.goals++;addPoints(15);a.result="¡GOLAZO!";}else{a.result="¡ATAJÓ EL ARQUERO!";feedback.textContent="El arquero leyó tu remate.";sound(180);}a.round++;round=a.round;updateHud();a.ball={x:400,y:390};if(a.round>5){later(finish,800);return;}later(()=>{a.flight=0;a.result="";a.keeper=1;setHint("Nuevo penal: arrastrá y soltá para patear.");},850);}});
+      canvasGame(s,draw,{hint:"Arrastrá la pelota hacia una esquina del arco y soltá para patear. Cuanto más lejos apuntes, más potencia.",down:(p,a)=>{if(p.y>330&&p.y<440&&Math.abs(p.x-a.ball.x)<65){a.drag=true;a.aim=p;}},move:(p,a)=>{if(a.drag)a.aim=p;},up:(p,a)=>{if(!a.drag||a.flight)return;a.drag=false;const target=p.x<310?0:p.x>490?2:1;a.keeper=Math.floor(Math.random()*3);a.flight=1;const keeperX=[220,400,580][a.keeper];const power=Math.hypot(p.x-a.ball.x,p.y-a.ball.y);const scored=Math.abs(p.x-keeperX)>82&&p.y<245&&power>90;if(scored){a.goals++;addPoints(15);a.result="¡GOLAZO!";}else{a.result="¡ATAJÓ EL ARQUERO!";feedback.textContent="El arquero leyó tu remate.";sound(180);}a.round++;round=a.round;updateHud();a.ball={x:400,y:390};if(a.round>5){later(finish,800);return;}later(()=>{a.flight=0;a.result="";a.keeper=1;setHint("Nuevo penal: arrastrá y soltá para patear.");},850);}});
     }
     function startHandball(){
       const s={round:1,hits:0,keeper:1,drag:false,from:{x:400,y:385},to:{x:400,y:150},result:""};
@@ -276,10 +276,10 @@
         if(a.drag){c.strokeStyle="#fff4d6";c.lineWidth=5;c.setLineDash([8,8]);c.beginPath();c.moveTo(a.from.x,a.from.y);c.lineTo(a.to.x,a.to.y);c.stroke();c.setLineDash([]);}
         roundRect(c,25,22,145,45,13,"#70421fcc");text(c,"LANZAMIENTO "+a.round+"/5",97,50,12,"#fff");text(c,"ACERTADOS "+a.hits,400,310,20,"#fff");if(a.result)text(c,a.result,400,345,17,"#fff");text(c,"DESLIZÁ LA PELOTA HACIA UN HUECO",400,425,14,"#fff");
       }
-      canvasGame(s,draw,{hint:"Deslizá desde la pelota hacia un hueco del arco. El arquero cambiará de posición en cada lanzamiento.",down:(p,a)=>{if(p.y>320){a.drag=true;a.to=p;}},move:(p,a)=>{if(a.drag)a.to=p;},up:(p,a)=>{if(!a.drag)return;a.drag=false;const target=p.x<315?0:p.x>485?2:1;a.keeper=Math.floor(Math.random()*3);if(target!==a.keeper&&p.y<270&&Math.abs(p.y-a.from.y)>65){a.hits++;addPoints(18);a.result="¡LANZAMIENTO PERFECTO!";}else{a.result="¡EL ARQUERO LA BLOQUEÓ!";feedback.textContent="Buscá otro hueco en el arco.";sound(170);}a.round++;round=a.round;updateHud();if(a.round>5){later(finish,700);return;}later(()=>{a.result="";setHint("¡Siguiente lanzamiento! Buscá el espacio libre.");},650);}});
+      canvasGame(s,draw,{hint:"Deslizá desde la pelota hacia un hueco del arco. El arquero cambiará de posición en cada lanzamiento.",down:(p,a)=>{if(p.y>320){a.drag=true;a.to=p;}},move:(p,a)=>{if(a.drag)a.to=p;},up:(p,a)=>{if(!a.drag)return;a.drag=false;const target=p.x<315?0:p.x>485?2:1;a.keeper=Math.floor(Math.random()*3);const keeperX=[250,400,550][a.keeper];const power=Math.hypot(p.x-a.from.x,p.y-a.from.y);if(Math.abs(p.x-keeperX)>72&&p.y<270&&power>75){a.hits++;addPoints(18);a.result="¡LANZAMIENTO PERFECTO!";}else{a.result="¡EL ARQUERO LA BLOQUEÓ!";feedback.textContent="Buscá otro hueco en el arco.";sound(170);}a.round++;round=a.round;updateHud();if(a.round>5){later(finish,700);return;}later(()=>{a.result="";setHint("¡Siguiente lanzamiento! Buscá el espacio libre.");},650);}});
     }
     function startPlant(){
-      const s={actions:0,water:0,sun:0,nutrients:0,drag:null,drop:{x:400,y:270},stage:0};
+      const s={actions:0,water:0,sun:0,nutrients:0,drag:null,drop:{x:400,y:270},stage:0,perfect:false};
       const tools=[{id:"water",x:165,label:"AGUA",emoji:"💧"},{id:"sun",x:325,label:"SOL",emoji:"☀️"},{id:"nutrients",x:485,label:"ABONO",emoji:"🌿"}];
       round=0;updateHud();
       function draw(c,a){
@@ -293,7 +293,7 @@
         roundRect(c,25,22,180,44,13,"#174c3dcc");text(c,"CUIDADOS "+a.actions+"/6",115,50,14,"#fff");text(c,"AGUA "+a.water+" · SOL "+a.sun+" · ABONO "+a.nutrients,400,430,14,"#fff");
         if(a.drag){ellipse(c,a.drop.x,a.drop.y,27,27,"#fff9");text(c,tools.find(t=>t.id===a.drag)?.emoji||"✦",a.drop.x,a.drop.y+10,28);}
       }
-      canvasGame(s,draw,{hint:"Arrastrá AGUA, SOL y ABONO hasta la maceta. Equilibrá los tres cuidados para hacer crecer tu planta.",down:(p,a)=>{const t=tools.find(t=>Math.hypot(p.x-t.x,p.y-95)<55);if(t){a.drag=t.id;a.drop=p;}},move:(p,a)=>{if(a.drag)a.drop=p;},up:(p,a)=>{if(!a.drag)return;const tool=a.drag;a.drag=null;if(p.x>275&&p.x<525&&p.y>190&&p.y<420){a[tool]++;a.actions++;round=a.actions;updateHud();addPoints(8);if(a.actions>=6){const balanced=Math.min(a.water,a.sun,a.nutrients);points+=balanced>=2?20:0;later(finish,700);}else setHint("¡Buen cuidado! Ahora elegí otro recurso para la planta.");}else setHint("Soltá el recurso sobre la maceta para usarlo.");}});
+      canvasGame(s,draw,{hint:"Arrastrá AGUA, SOL y ABONO hasta la maceta. Equilibrá los tres cuidados para hacer crecer tu planta.",down:(p,a)=>{const t=tools.find(t=>Math.hypot(p.x-t.x,p.y-95)<55);if(t&&a[t.id]<2){a.drag=t.id;a.drop=p;}else if(t){setHint("Ya usaste las 2 dosis de ese recurso. Elegí otro para mantener el equilibrio.");}},move:(p,a)=>{if(a.drag)a.drop=p;},up:(p,a)=>{if(!a.drag)return;const tool=a.drag;a.drag=null;if(p.x>275&&p.x<525&&p.y>190&&p.y<420){if(a[tool]>=2){setHint("Ese recurso ya está al máximo. Probá equilibrar agua, sol y abono.");return;}a[tool]++;a.actions++;round=a.actions;updateHud();addPoints(8);const balanced=a.water===2&&a.sun===2&&a.nutrients===2;if(a.actions>=6){if(balanced){points+=30;a.perfect=true;feedback.textContent="¡Jardín perfecto! Todos los cuidados están equilibrados.";}else{points+=Math.min(a.water,a.sun,a.nutrients)*5;feedback.textContent="La planta creció, pero podía estar mejor equilibrada.";}later(finish,700);}else setHint("¡Buen cuidado! Agua: "+a.water+"/2 · Sol: "+a.sun+"/2 · Abono: "+a.nutrients+"/2. Equilibrá los tres.");}else setHint("Soltá el recurso sobre la maceta para usarlo.");}});
     }
     function startSwim(){
       const s={strokes:0,last:"",meter:0,lastAt:0,combo:0,perfect:0};
@@ -308,7 +308,7 @@
         text(c,"RITMO "+a.combo+"x",400,375,16,"#fff");
       }
       round=0;updateHud();
-      function stroke(side,a){if(!running||a.meter>=100)return;if(side===a.last){feedback.textContent="¡Alterná los brazos!";sound(150);return;}const now=performance.now(),gap=a.lastAt?now-a.lastAt:500;if(gap<170){feedback.textContent="¡No tan rápido! Buscá el ritmo.";return;}a.combo=gap<800?a.combo+1:1;a.last=side;a.lastAt=now;a.strokes++;round=a.strokes;updateHud();a.meter=Math.min(100,a.meter+10);addPoints(a.combo>=3?8:5);if(a.meter>=100){points+=15;later(finish,500);}else setHint("¡Bien! Alterná al otro brazo. También podés usar A y D o ← y →.");}
+      function stroke(side,a){if(!running||a.meter>=100)return;if(side===a.last){feedback.textContent="¡Alterná los brazos!";sound(150);return;}const now=performance.now(),gap=a.lastAt?now-a.lastAt:500;if(gap<230){feedback.textContent="¡No tan rápido! Buscá el ritmo.";return;}a.combo=gap<800?a.combo+1:1;a.last=side;a.lastAt=now;a.strokes++;round=a.strokes;updateHud();a.meter=Math.min(100,a.meter+10);addPoints(a.combo>=6?12:a.combo>=3?8:5);if(a.meter>=100){points+=15;later(finish,500);}else setHint("¡Bien! Alterná al otro brazo. También podés usar A y D o ← y →.");}
       canvasGame(s,draw,{hint:"Nadá alternando A/D o ←/→. También podés deslizar a izquierda y derecha sobre el agua. ¡Mantené el ritmo!",down:(p,a)=>{a.touchX=p.x;},up:(p,a)=>{if(Math.abs(p.x-a.touchX)>25)stroke(p.x<a.touchX?"L":"R",a);},key:(k,a)=>{if(k==="a"||k==="arrowleft")stroke("L",a);if(k==="d"||k==="arrowright")stroke("R",a);}});
     }
     const geoQuestions=[
