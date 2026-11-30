@@ -3,568 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173f79">
-<title>Taller de Robótica | Aprendé y creá</title>
-<meta name="description" content="Inscribite al Taller de Robótica, consultá tu solicitud y descubrí el mundo de la tecnología.">
-
+<meta name="theme-color" content="#155eef">
+<title>Taller de Robótica | Aprendé. Experimentá. Creá.</title>
+<meta name="description" content="Inscripciones y consultas del Taller de Robótica. Aprendé electrónica, programación y tecnología.">
 <link rel="stylesheet" href="estilos.css">
 </head>
-
 <body>
-
-<header>
-  <div class="logo">🤖 TALLER DE ROBÓTICA</div>
-  <nav>
-    <button class="secondary" onclick="show('registro')">Inscribirme</button>
-    <button class="secondary" onclick="show('consulta')">Mi inscripción</button>
-    <button class="secondary" onclick="show('asistente')">ROB-IA</button>
-    <button onclick="show('admin')">Administración</button>
-  </nav>
-</header>
-
+<header><div class="head-inner">
+<div class="logo"><span class="logo-icon">🤖</span><span>TALLER DE ROBÓTICA</span></div>
+<nav aria-label="Accesos"><button class="secondary" onclick="show('registro')">Inscribirme</button><button class="secondary" onclick="show('consulta')">Mi inscripción</button><button class="secondary" onclick="show('asistente')">ROB-IA</button><button onclick="show('admin')">Administración</button></nav>
+</div></header>
 <main>
-
 <section class="hero" id="hero">
-  <h1>Aprendé. Experimentá. Creá.</h1>
-  <p>Bienvenido al sistema oficial de inscripciones del Taller de Robótica.</p>
+<div class="hero-copy"><span class="eyebrow">Tecnología · creatividad · futuro</span><h1>Aprendé.<br>Experimentá.<br><span>Creá.</span></h1><p>Explorá el universo de la robótica, la electrónica y la programación. No necesitás saberlo todo: solo tener curiosidad y ganas de crear.</p><div class="hero-actions"><button onclick="show('registro')">🚀 Quiero inscribirme</button><button class="secondary" onclick="show('asistente')">Preguntale a ROB-IA</button></div></div>
+<div class="hero-art" aria-label="Ilustración temática de robótica"><img src="imagens/imagen1.jpeg" alt="" onerror="this.style.display='none'"><div class="art-orbit"></div><div class="robot">🤖</div><span class="art-label">IDEAS QUE COBRAN VIDA</span></div>
 </section>
-
-<div class="tabs" id="tabs">
-  <button class="tab active" onclick="show('registro',this)">Inscripción</button>
-  <button class="tab" onclick="show('consulta',this)">Consultar estado</button>
-  <button class="tab" onclick="show('asistente',this)">Asistente ROB-IA</button>
-</div>
-
-<!-- INSCRIPCIÓN -->
-
-<section class="card" id="registro">
-<h2>📝 Formulario de inscripción</h2>
-
-<form id="formulario">
-
-<h3>Datos personales</h3>
-
-<div class="grid">
-
-<div class="field">
-<label>Nombre *</label>
-<input id="nombre" required maxlength="60" placeholder="Tu nombre">
-</div>
-
-<div class="field">
-<label>Apellido *</label>
-<input id="apellido" required maxlength="60" placeholder="Tu apellido">
-</div>
-
-<div class="field">
-<label>DNI *</label>
-<input id="dni" required maxlength="8" inputmode="numeric" pattern="[0-9]{7,8}" placeholder="Sin puntos">
-</div>
-
-<div class="field">
-<label>Fecha de nacimiento *</label>
-<input id="nacimiento" type="date" required>
-</div>
-
-<div class="field">
-<label>Edad</label>
-<input id="edad" readonly placeholder="Automática">
-</div>
-
-<div class="field">
-<label>Correo electrónico *</label>
-<input id="correo" type="email" required placeholder="ejemplo@email.com">
-</div>
-
-<div class="field">
-<label>Teléfono *</label>
-<input id="telefono" type="tel" required placeholder="Tu número">
-</div>
-
-<div class="field">
-<label>Localidad</label>
-<input id="localidad" placeholder="Tu localidad">
-</div>
-
-<div class="field">
-<label>Escuela</label>
-<input id="escuela" placeholder="Nombre de tu institución">
-</div>
-
-<div class="field">
-<label>Turno preferido *</label>
-<select id="turno" required>
-<option value="">Seleccionar</option>
-<option>Mañana</option>
-<option>Tarde</option>
-<option>Noche</option>
-</select>
-</div>
-
-<div class="field">
-<label>Horario preferido</label>
-<input id="hora" type="time">
-</div>
-
-<div class="field">
-<label>Experiencia *</label>
-<select id="nivel" required>
-<option>Principiante</option>
-<option>Intermedio</option>
-<option>Avanzado</option>
-</select>
-</div>
-
-<div class="field full">
-<label>Nombre del padre, madre o tutor (menores de 18 años)</label>
-<input id="tutor" placeholder="Nombre del responsable">
-</div>
-
-<div class="field full">
-<label>Experiencia anterior</label>
-<textarea id="experiencia" placeholder="Arduino, programación, electrónica..."></textarea>
-</div>
-
-<div class="field full">
-<label>¿Por qué querés participar?</label>
-<textarea id="motivo" placeholder="Contanos tus intereses..."></textarea>
-</div>
-
-<div class="field full">
-<label>
-<input type="checkbox" id="acepto" required>
-Acepto que mis datos sean utilizados para gestionar la inscripción.
-</label>
-</div>
-
-</div>
-
-<div class="notice">
-Tus datos se almacenan localmente en este navegador. Esta versión es una demostración y no envía información a un servidor.
-</div>
-
-<button class="fullbtn" type="submit">Enviar inscripción</button>
-</form>
+<section class="quick-grid" aria-label="Información del taller">
+<div class="quick-card"><div class="quick-icon">⚙️</div><b>Aprendé haciendo</b><span>Experimentá con circuitos, sensores y prototipos.</span></div>
+<div class="quick-card"><div class="quick-icon">💡</div><b>Ideas sin límites</b><span>Desarrollá soluciones y proyectos creativos.</span></div>
+<div class="quick-card"><div class="quick-icon">🧑‍💻</div><b>Para distintos niveles</b><span>Desde tus primeros pasos hasta desafíos avanzados.</span></div>
 </section>
-
-<!-- CONFIRMACIÓN -->
-
-<section class="card hidden" id="confirmacion">
-<div class="confirm">
-<div class="check">✓</div>
-<h2>¡Inscripción recibida!</h2>
-<p>Tu solicitud quedó registrada correctamente.</p>
-<p>Tu número de inscripción es:</p>
-<div class="folio" id="folioNuevo"></div>
-<p id="resumen"></p>
-<div class="notice warning">Conservá tu número de inscripción para consultar el estado.</div>
-<button onclick="show('consulta')">Consultar mi solicitud</button>
-</div>
+<section class="hero" style="padding:15px 0 25px;grid-template-columns:.9fr 1.1fr">
+<div class="hero-art" style="min-height:240px;background:linear-gradient(135deg,#0e2851,#1685d8)"><img src="imagens/imagen2.jpeg" alt="" onerror="this.style.display='none'"><div class="robot" style="font-size:95px">🦾</div><span class="art-label">CONSTRUÍ · PROGRAMÁ · DESCUBRÍ</span></div>
+<div class="hero-copy"><span class="eyebrow">Tu próximo proyecto empieza aquí</span><h2>El futuro se construye con curiosidad.</h2><p>Registrá tus datos, elegí el turno que preferís y contanos qué te gustaría aprender. Podés consultar el estado de tu solicitud cuando quieras.</p><button onclick="show('consulta')">🔎 Revisar inscripción</button></div>
 </section>
-
-<!-- CONSULTA -->
-
-<section class="card hidden" id="consulta">
-<h2>🔎 Consultar inscripción</h2>
-<p>Ingresá tu número de inscripción y DNI.</p>
-
-<div class="field">
-<label>Número de inscripción</label>
-<input id="folioBuscar" placeholder="ROB-2026-XXXXXX">
-</div>
-
-<div class="field">
-<label>DNI</label>
-<input id="dniBuscar" inputmode="numeric">
-</div>
-
-<button onclick="consultar()">Consultar</button>
-<div id="resultado" class="notice hidden"></div>
-</section>
-
-<!-- ASISTENTE -->
-
-<section class="card hidden" id="asistente">
-<h2>🤖 ROB-IA</h2>
-<p>Asistente virtual del Taller de Robótica.</p>
-
-<div class="bot">
-<div class="bothead">🤖 ROB-IA · En línea</div>
-<div class="chatlog" id="chatlog">
-<div class="botmsg">¡Hola! Soy ROB-IA. ¿Qué necesitás saber sobre el taller?</div>
-</div>
-
-<div class="chatinput">
-<input id="pregunta" placeholder="Escribí tu pregunta...">
-<button onclick="enviarChat()">Enviar</button>
-</div>
-</div>
-</section>
-
-<!-- ADMINISTRACIÓN -->
-
-<section class="card hidden" id="admin">
-<h2>🛡️ Panel administrativo</h2>
-
-<div id="login">
-<p>Ingresá el PIN administrativo.</p>
-<input id="pin" type="password" placeholder="PIN">
-<button onclick="entrarAdmin()">Ingresar</button>
-<p class="small">PIN inicial: 2468. Solo para demostración local.</p>
-</div>
-
-<div id="panelAdmin" class="hidden">
-
-<div class="notice warning">
-Los registros solo existen en este navegador. Este panel no tiene seguridad suficiente para uso público.
-</div>
-
-<div class="stats">
-<div class="stat"><b id="total">0</b><span>Total</span></div>
-<div class="stat"><b id="pendientes">0</b><span>Pendientes</span></div>
-<div class="stat"><b id="aprobados">0</b><span>Aprobados</span></div>
-</div>
-
-<h3>Solicitudes</h3>
-
-<div class="field">
-<input id="busqueda" placeholder="Buscar alumno o DNI..." oninput="renderAdmin()">
-</div>
-
-<div class="field">
-<select id="filtro" onchange="renderAdmin()">
-<option value="Todos">Todos los estados</option>
-<option>Pendiente</option>
-<option>Aprobada</option>
-<option>Rechazada</option>
-</select>
-</div>
-
-<button class="secondary" onclick="exportar()">Exportar CSV</button>
-<button class="danger" onclick="salirAdmin()">Cerrar sesión</button>
-
-<div class="tablewrap" style="margin-top:15px">
-<table>
-<thead>
-<tr>
-<th>Folio</th>
-<th>Alumno</th>
-<th>Contacto</th>
-<th>Turno</th>
-<th>Estado</th>
-<th>Acciones</th>
-</tr>
-</thead>
-<tbody id="filas"></tbody>
-</table>
-</div>
-</div>
-</section>
-
+<div class="tabs" id="tabs"><button class="tab active" onclick="show('registro',this)">📝 Inscripción</button><button class="tab" onclick="show('consulta',this)">🔎 Consultar estado</button><button class="tab" onclick="show('asistente',this)">🤖 Asistente ROB-IA</button></div>
+<section class="card" id="registro"><h2>📝 Formulario de inscripción</h2><p>Completá tus datos para registrar tu solicitud. Los campos marcados con * son obligatorios.</p>
+<form id="formulario"><h3>Datos personales</h3><div class="grid">
+<div class="field"><label for="nombre">Nombre *</label><input id="nombre" required maxlength="60" placeholder="Tu nombre"></div>
+<div class="field"><label for="apellido">Apellido *</label><input id="apellido" required maxlength="60" placeholder="Tu apellido"></div>
+<div class="field"><label for="dni">DNI *</label><input id="dni" required maxlength="8" inputmode="numeric" pattern="[0-9]{7,8}" placeholder="Sin puntos"></div>
+<div class="field"><label for="nacimiento">Fecha de nacimiento *</label><input id="nacimiento" type="date" required></div>
+<div class="field"><label for="edad">Edad</label><input id="edad" readonly placeholder="Se calcula automáticamente"></div>
+<div class="field"><label for="correo">Correo electrónico *</label><input id="correo" type="email" required placeholder="ejemplo@email.com"></div>
+<div class="field"><label for="telefono">Teléfono *</label><input id="telefono" type="tel" required placeholder="Tu número"></div>
+<div class="field"><label for="localidad">Localidad</label><input id="localidad" placeholder="Tu localidad"></div>
+<div class="field"><label for="escuela">Escuela</label><input id="escuela" placeholder="Nombre de tu institución"></div>
+<div class="field"><label for="turno">Turno preferido *</label><select id="turno" required><option value="">Seleccionar</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select></div>
+<div class="field"><label for="hora">Horario preferido</label><input id="hora" type="time"></div>
+<div class="field"><label for="nivel">Experiencia *</label><select id="nivel" required><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></div>
+<div class="field full"><label for="tutor">Nombre del padre, madre o tutor (menores de 18 años)</label><input id="tutor" placeholder="Nombre del responsable"></div>
+<div class="field full"><label for="experiencia">Experiencia anterior</label><textarea id="experiencia" placeholder="Arduino, programación, electrónica..."></textarea></div>
+<div class="field full"><label for="motivo">¿Por qué querés participar?</label><textarea id="motivo" placeholder="Contanos tus intereses, ideas y proyectos..."></textarea></div>
+<div class="field full"><label><input type="checkbox" id="acepto" required> Acepto que mis datos sean utilizados para gestionar la inscripción.</label></div></div>
+<div class="notice warning">Demostración local: los datos se guardan en este navegador y no se envían a un servidor. No uses datos reales en una web pública sin un sistema seguro.</div><button class="fullbtn" type="submit">Enviar inscripción</button></form></section>
+<section class="card hidden" id="confirmacion"><div class="confirm"><div class="check">✓</div><h2>¡Inscripción recibida!</h2><p>Tu solicitud quedó registrada correctamente.</p><p>Tu número de inscripción:</p><div class="folio" id="folioNuevo"></div><p id="resumen"></p><div class="notice warning">Guardá tu folio para consultar el estado de tu solicitud.</div><button onclick="show('consulta')">Consultar mi solicitud</button></div></section>
+<section class="card hidden" id="consulta"><h2>🔎 Consultar inscripción</h2><p>Ingresá el número de inscripción y DNI que usaste al registrarte.</p><div class="field"><label for="folioBuscar">Número de inscripción</label><input id="folioBuscar" placeholder="ROB-2026-XXXXXX"></div><div class="field"><label for="dniBuscar">DNI</label><input id="dniBuscar" inputmode="numeric" placeholder="DNI registrado"></div><button onclick="consultar()">Consultar</button><div id="resultado" class="notice hidden" aria-live="polite"></div></section>
+<section class="card hidden" id="asistente"><h2>🤖 ROB-IA</h2><p>Asistente virtual para resolver preguntas frecuentes del taller.</p><div class="bot"><div class="bothead">🤖 ROB-IA · Asistente local</div><div class="chatlog" id="chatlog"><div class="botmsg">¡Hola! Soy ROB-IA. ¿Qué necesitás saber sobre el taller?</div></div><div class="chatinput"><input id="pregunta" placeholder="Escribí tu pregunta..." aria-label="Pregunta para ROB-IA"><button onclick="enviarChat()">Enviar</button></div></div></section>
+<section class="card hidden" id="admin"><h2>🛡️ Panel administrativo</h2><div id="login"><p>Ingresá el PIN administrativo.</p><input id="pin" type="password" placeholder="PIN"><button onclick="entrarAdmin()">Ingresar</button><p class="small">PIN inicial: 2468. Solo para demostración local.</p></div><div id="panelAdmin" class="hidden"><div class="notice warning">Los registros solo existen en este navegador. Este panel no tiene seguridad suficiente para uso público.</div><div class="stats"><div class="stat"><b id="total">0</b><span>Total de solicitudes</span></div><div class="stat"><b id="pendientes">0</b><span>Pendientes</span></div><div class="stat"><b id="aprobados">0</b><span>Aprobados</span></div></div><h3>Solicitudes</h3><div class="field"><label for="busqueda">Buscar</label><input id="busqueda" placeholder="Buscar alumno, DNI o folio..." oninput="renderAdmin()"></div><div class="field"><label for="filtro">Filtrar por estado</label><select id="filtro" onchange="renderAdmin()"><option value="Todos">Todos los estados</option><option>Pendiente</option><option>Aprobada</option><option>Rechazada</option></select></div><button class="secondary" onclick="exportar()">Exportar CSV</button> <button class="danger" onclick="salirAdmin()">Cerrar sesión</button><div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Folio</th><th>Alumno</th><th>Contacto</th><th>Turno</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table></div></div></section>
 </main>
-
-<footer>
-Taller de Robótica · Sistema de inscripciones · ROB-IA
-</footer>
-
+<footer><div class="footer-inner">Taller de Robótica · Inscripciones · ROB-IA<br><span class="small">Aprendé. Experimentá. Creá.</span></div></footer>
 <script>
-const KEY="robotica_inscripciones_v1";
-const PIN_ADMIN="2468";
-
-const $=id=>document.getElementById(id);
-
-function datos(){
-  try{return JSON.parse(localStorage.getItem(KEY)||"[]")}
-  catch{return []}
-}
-
-function guardar(lista){
-  localStorage.setItem(KEY,JSON.stringify(lista));
-}
-
-function show(id,button){
-  ["registro","consulta","asistente","admin","confirmacion"].forEach(x=>{
-    $(x).classList.toggle("hidden",x!==id);
-  });
-
-  $("hero").classList.toggle("hidden",id==="confirmacion"||id==="admin");
-  $("tabs").classList.toggle("hidden",id==="confirmacion"||id==="admin");
-
-  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-  if(button)button.classList.add("active");
-}
-
+const KEY="robotica_inscripciones_v1",PIN_ADMIN="2468",$=id=>document.getElementById(id);
+function datos(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}}
+function guardar(lista){localStorage.setItem(KEY,JSON.stringify(lista))}
+function show(id,button){["registro","consulta","asistente","admin","confirmacion"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("hero").classList.toggle("hidden",id==="confirmacion"||id==="admin");$("tabs").classList.toggle("hidden",id==="confirmacion"||id==="admin");document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");if(id==="admin")$("login").classList.remove("hidden");}
 $("nacimiento").max=new Date().toISOString().slice(0,10);
-
-$("nacimiento").addEventListener("change",()=>{
-  const birth=new Date($("nacimiento").value+"T00:00:00");
-  if(isNaN(birth))return;
-
-  const now=new Date();
-  let age=now.getFullYear()-birth.getFullYear();
-
-  if(now.getMonth()<birth.getMonth() ||
-    (now.getMonth()===birth.getMonth() && now.getDate()<birth.getDate())) age--;
-
-  $("edad").value=age>=0?age:"";
-});
-
-function folio(){
-  return "ROB-"+new Date().getFullYear()+"-"+Math.random().toString(36).substring(2,8).toUpperCase();
-}
-
-$("formulario").addEventListener("submit",e=>{
-  e.preventDefault();
-
-  const dni=$("dni").value.trim();
-  const age=Number($("edad").value);
-
-  if(!/^[0-9]{7,8}$/.test(dni)){
-    alert("DNI inválido.");
-    return;
-  }
-
-  if(!age){
-    alert("Ingresá una fecha de nacimiento válida.");
-    return;
-  }
-
-  if(age<18 && !$("tutor").value.trim()){
-    alert("Los menores de 18 años deben indicar un responsable.");
-    return;
-  }
-
-  const lista=datos();
-
-  if(lista.some(x=>x.dni===dni)){
-    alert("Ya existe una solicitud con ese DNI en este navegador.");
-    return;
-  }
-
-  const solicitud={
-    folio:folio(),
-    fecha:new Date().toISOString(),
-    nombre:$("nombre").value.trim(),
-    apellido:$("apellido").value.trim(),
-    dni,
-    edad:age,
-    nacimiento:$("nacimiento").value,
-    correo:$("correo").value.trim(),
-    telefono:$("telefono").value.trim(),
-    localidad:$("localidad").value.trim(),
-    escuela:$("escuela").value.trim(),
-    turno:$("turno").value,
-    hora:$("hora").value,
-    nivel:$("nivel").value,
-    tutor:$("tutor").value.trim(),
-    experiencia:$("experiencia").value.trim(),
-    motivo:$("motivo").value.trim(),
-    estado:"Pendiente",
-    observacion:""
-  };
-
-  lista.push(solicitud);
-  guardar(lista);
-
-  $("folioNuevo").textContent=solicitud.folio;
-  $("resumen").textContent=solicitud.nombre+" "+solicitud.apellido+" · "+solicitud.turno+" · Pendiente";
-
-  $("folioBuscar").value=solicitud.folio;
-  $("dniBuscar").value=dni;
-
-  show("confirmacion");
-});
-
-function consultar(){
-  const folio=$("folioBuscar").value.trim().toUpperCase();
-  const dni=$("dniBuscar").value.trim();
-
-  const solicitud=datos().find(x=>
-    x.folio.toUpperCase()===folio && x.dni===dni
-  );
-
-  const out=$("resultado");
-  out.classList.remove("hidden");
-
-  if(!solicitud){
-    out.textContent="No encontramos una inscripción con esos datos.";
-    return;
-  }
-
-  const status=solicitud.estado==="Aprobada"?"approved":
-    solicitud.estado==="Rechazada"?"rejected":"pending";
-
-  out.innerHTML=
-    "<b>"+esc(solicitud.nombre)+" "+esc(solicitud.apellido)+"</b><br>"+
-    "Folio: "+esc(solicitud.folio)+"<br>"+
-    "Turno: "+esc(solicitud.turno)+"<br>"+
-    "Estado: <span class='status "+status+"'>"+esc(solicitud.estado)+"</span>"+
-    (solicitud.observacion?"<br>Observación: "+esc(solicitud.observacion):"");
-}
-
-function esc(v){
-  return String(v??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-function entrarAdmin(){
-  if($("pin").value!==PIN_ADMIN){
-    alert("PIN incorrecto.");
-    return;
-  }
-
-  $("login").classList.add("hidden");
-  $("panelAdmin").classList.remove("hidden");
-  renderAdmin();
-}
-
-function salirAdmin(){
-  $("login").classList.remove("hidden");
-  $("panelAdmin").classList.add("hidden");
-  $("pin").value="";
-}
-
-function renderAdmin(){
-  const all=datos();
-  const q=$("busqueda").value.toLowerCase();
-  const filter=$("filtro").value;
-
-  $("total").textContent=all.length;
-  $("pendientes").textContent=all.filter(x=>x.estado==="Pendiente").length;
-  $("aprobados").textContent=all.filter(x=>x.estado==="Aprobada").length;
-
-  const rows=all.filter(x=>
-    (filter==="Todos"||x.estado===filter) &&
-    (x.nombre+" "+x.apellido+" "+x.dni+" "+x.folio).toLowerCase().includes(q)
-  );
-
-  $("filas").replaceChildren();
-
-  rows.forEach(x=>{
-    const tr=document.createElement("tr");
-
-    const status=x.estado==="Aprobada"?"approved":
-      x.estado==="Rechazada"?"rejected":"pending";
-
-    tr.innerHTML=`
-      <td>${esc(x.folio)}</td>
-      <td><b>${esc(x.nombre)} ${esc(x.apellido)}</b><br>DNI: ${esc(x.dni)}</td>
-      <td>${esc(x.correo)}<br>${esc(x.telefono)}</td>
-      <td>${esc(x.turno)}<br>${esc(x.nivel)}</td>
-      <td><span class="status ${status}">${esc(x.estado)}</span></td>
-      <td>
-        <button data-action="Aprobada" data-folio="${esc(x.folio)}">✓</button>
-        <button class="danger" data-action="Rechazada" data-folio="${esc(x.folio)}">✕</button>
-        <button class="secondary" data-action="Ver" data-folio="${esc(x.folio)}">Ver</button>
-      </td>`;
-
-    $("filas").append(tr);
-  });
-
-  if(!rows.length){
-    $("filas").innerHTML="<tr><td colspan='6'>No hay solicitudes.</td></tr>";
-  }
-}
-
-$("filas").addEventListener("click",e=>{
-  const btn=e.target.closest("button[data-folio]");
-  if(!btn)return;
-
-  const list=datos();
-  const x=list.find(a=>a.folio===btn.dataset.folio);
-  if(!x)return;
-
-  if(btn.dataset.action==="Ver"){
-    alert(
-      "Alumno: "+x.nombre+" "+x.apellido+
-      "\nDNI: "+x.dni+
-      "\nEdad: "+x.edad+
-      "\nTutor: "+(x.tutor||"No informado")+
-      "\nExperiencia: "+(x.experiencia||"No informada")+
-      "\nMotivo: "+(x.motivo||"No informado")
-    );
-    return;
-  }
-
-  const note=prompt("Observación para el alumno (opcional):",x.observacion);
-  if(note===null)return;
-
-  x.estado=btn.dataset.action;
-  x.observacion=note;
-  guardar(list);
-  renderAdmin();
-});
-
-function exportar(){
-  const list=datos();
-  if(!list.length){
-    alert("No hay registros.");
-    return;
-  }
-
-  const keys=["folio","nombre","apellido","dni","edad","correo","telefono","turno","nivel","estado"];
-
-  const csv=[
-    keys.join(";"),
-    ...list.map(x=>keys.map(k=>'"'+String(x[k]??"").replace(/"/g,'""')+'"').join(";"))
-  ].join("\r\n");
-
-  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="inscripciones_robotica.csv";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function respuesta(q){
-  q=q.toLowerCase();
-
-  if(/inscri|formulario/.test(q))
-    return"Para inscribirte, completá el formulario de la pestaña Inscripción y presioná Enviar inscripción.";
-
-  if(/estado|folio|número|numero/.test(q))
-    return"Podés consultar tu estado ingresando tu folio y DNI en la pestaña Consultar estado.";
-
-  if(/turno|horario/.test(q))
-    return"Podés elegir mañana, tarde o noche. La asignación final dependerá de las vacantes disponibles.";
-
-  if(/arduino|program|electr|experiencia/.test(q))
-    return"No hace falta experiencia para comenzar. Elegí Principiante si estás empezando.";
-
-  if(/edad|tutor|menor/.test(q))
-    return"Los menores de 18 años deben completar el nombre de un padre, madre o tutor.";
-
-  if(/precio|costo|pago/.test(q))
-    return"No tengo información confirmada sobre aranceles. Consultá con los responsables del taller.";
-
-  return"¡Gracias por consultar! Puedo orientarte sobre inscripciones, turnos, experiencia y seguimiento de solicitudes.";
-}
-
-function enviarChat(){
-  const input=$("pregunta");
-  const q=input.value.trim();
-  if(!q)return;
-
-  const u=document.createElement("div");
-  u.className="usermsg";
-  u.textContent=q;
-
-  const b=document.createElement("div");
-  b.className="botmsg";
-  b.textContent=respuesta(q);
-
-  $("chatlog").append(u,b);
-  input.value="";
-  $("chatlog").scrollTop=$("chatlog").scrollHeight;
-}
-
-$("pregunta").addEventListener("keydown",e=>{
-  if(e.key==="Enter")enviarChat();
-});
+$("nacimiento").addEventListener("change",()=>{const birth=new Date($("nacimiento").value+"T00:00:00");if(isNaN(birth))return;const now=new Date();let age=now.getFullYear()-birth.getFullYear();if(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--; $("edad").value=age>=0?age:""});
+function folio(){return "ROB-"+new Date().getFullYear()+"-"+Math.random().toString(36).substring(2,8).toUpperCase()}
+$("formulario").addEventListener("submit",e=>{e.preventDefault();const dni=$("dni").value.trim(),age=Number($("edad").value);if(!/^[0-9]{7,8}$/.test(dni)){alert("DNI inválido.");return}if(!age||age<0){alert("Ingresá una fecha de nacimiento válida.");return}if(age<18&&!$("tutor").value.trim()){alert("Los menores de 18 años deben indicar un responsable.");return}const lista=datos();if(lista.some(x=>x.dni===dni)){alert("Ya existe una solicitud con ese DNI en este navegador.");return}const solicitud={folio:folio(),fecha:new Date().toISOString(),nombre:$("nombre").value.trim(),apellido:$("apellido").value.trim(),dni,edad:age,nacimiento:$("nacimiento").value,correo:$("correo").value.trim(),telefono:$("telefono").value.trim(),localidad:$("localidad").value.trim(),escuela:$("escuela").value.trim(),turno:$("turno").value,hora:$("hora").value,nivel:$("nivel").value,tutor:$("tutor").value.trim(),experiencia:$("experiencia").value.trim(),motivo:$("motivo").value.trim(),estado:"Pendiente",observacion:""};lista.push(solicitud);guardar(lista);$("folioNuevo").textContent=solicitud.folio;$("resumen").textContent=solicitud.nombre+" "+solicitud.apellido+" · "+solicitud.turno+" · Pendiente";$("folioBuscar").value=solicitud.folio;$("dniBuscar").value=dni;show("confirmacion")});
+function consultar(){const f=$("folioBuscar").value.trim().toUpperCase(),dni=$("dniBuscar").value.trim(),s=datos().find(x=>x.folio.toUpperCase()===f&&x.dni===dni),out=$("resultado");out.classList.remove("hidden");if(!s){out.textContent="No encontramos una inscripción con esos datos.";return}const status=s.estado==="Aprobada"?"approved":s.estado==="Rechazada"?"rejected":"pending";out.innerHTML="<b>"+esc(s.nombre)+" "+esc(s.apellido)+"</b><br>Folio: "+esc(s.folio)+"<br>Turno: "+esc(s.turno)+"<br>Estado: <span class='status "+status+"'>"+esc(s.estado)+"</span>"+(s.observacion?"<br>Observación: "+esc(s.observacion):"")}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function entrarAdmin(){if($("pin").value!==PIN_ADMIN){alert("PIN incorrecto.");return}$("login").classList.add("hidden");$("panelAdmin").classList.remove("hidden");renderAdmin()}
+function salirAdmin(){$("login").classList.remove("hidden");$("panelAdmin").classList.add("hidden");$("pin").value=""}
+function renderAdmin(){const all=datos(),q=$("busqueda").value.toLowerCase(),filter=$("filtro").value;$("total").textContent=all.length;$("pendientes").textContent=all.filter(x=>x.estado==="Pendiente").length;$("aprobados").textContent=all.filter(x=>x.estado==="Aprobada").length;const rows=all.filter(x=>(filter==="Todos"||x.estado===filter)&&(x.nombre+" "+x.apellido+" "+x.dni+" "+x.folio).toLowerCase().includes(q));$("filas").replaceChildren();rows.forEach(x=>{const tr=document.createElement("tr"),status=x.estado==="Aprobada"?"approved":x.estado==="Rechazada"?"rejected":"pending";tr.innerHTML="<td>"+esc(x.folio)+"</td><td><b>"+esc(x.nombre)+" "+esc(x.apellido)+"</b><br>DNI: "+esc(x.dni)+"</td><td>"+esc(x.correo)+"<br>"+esc(x.telefono)+"</td><td>"+esc(x.turno)+"<br>"+esc(x.nivel)+"</td><td><span class='status "+status+"'>"+esc(x.estado)+"</span></td><td><button data-action='Aprobada' data-folio='"+esc(x.folio)+"'>✓</button> <button class='danger' data-action='Rechazada' data-folio='"+esc(x.folio)+"'>✕</button> <button class='secondary' data-action='Ver' data-folio='"+esc(x.folio)+"'>Ver</button></td>";$("filas").append(tr)});if(!rows.length)$("filas").innerHTML="<tr><td colspan='6'>No hay solicitudes.</td></tr>"}
+$("filas").addEventListener("click",e=>{const btn=e.target.closest("button[data-folio]");if(!btn)return;const list=datos(),x=list.find(a=>a.folio===btn.dataset.folio);if(!x)return;if(btn.dataset.action==="Ver"){alert("Alumno: "+x.nombre+" "+x.apellido+"\nDNI: "+x.dni+"\nEdad: "+x.edad+"\nTutor: "+(x.tutor||"No informado")+"\nExperiencia: "+(x.experiencia||"No informada")+"\nMotivo: "+(x.motivo||"No informado"));return}const note=prompt("Observación para el alumno (opcional):",x.observacion);if(note===null)return;x.estado=btn.dataset.action;x.observacion=note;guardar(list);renderAdmin()});
+function exportar(){const list=datos();if(!list.length){alert("No hay registros.");return}const keys=["folio","nombre","apellido","dni","edad","correo","telefono","turno","nivel","estado"],csv=[keys.join(";"),...list.map(x=>keys.map(k=>'"'+String(x[k]??"").replace(/"/g,'""')+'"').join(";"))].join("\r\n"),blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="inscripciones_robotica.csv";a.click();URL.revokeObjectURL(url)}
+function respuesta(q){q=q.toLowerCase();if(/inscri|formulario/.test(q))return"Para inscribirte, completá el formulario de la pestaña Inscripción y presioná Enviar inscripción.";if(/estado|folio|número|numero/.test(q))return"Consultá tu estado ingresando tu folio y DNI en Consultar estado.";if(/turno|horario/.test(q))return"Podés elegir mañana, tarde o noche. La asignación final dependerá de las vacantes.";if(/arduino|program|electr|experiencia/.test(q))return"No hace falta experiencia para comenzar. Elegí Principiante si estás empezando.";if(/edad|tutor|menor/.test(q))return"Los menores de 18 años deben completar el nombre de un padre, madre o tutor.";if(/precio|costo|pago/.test(q))return"No tengo información confirmada sobre aranceles. Consultá con los responsables del taller.";return"Puedo orientarte sobre inscripción, turnos, experiencia y seguimiento de solicitudes. ¡Preguntame!"}
+function enviarChat(){const input=$("pregunta"),q=input.value.trim();if(!q)return;const u=document.createElement("div"),b=document.createElement("div");u.className="usermsg";u.textContent=q;b.className="botmsg";b.textContent=respuesta(q);$("chatlog").append(u,b);input.value="";$("chatlog").scrollTop=$("chatlog").scrollHeight}
+$("pregunta").addEventListener("keydown",e=>{if(e.key==="Enter")enviarChat()});
 </script>
-
 </body>
 </html>
