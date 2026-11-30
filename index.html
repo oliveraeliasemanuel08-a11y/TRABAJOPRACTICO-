@@ -188,7 +188,7 @@
       function draw(){stage.innerHTML='<div class="uno-board"><div class="uno-top-label">CARTA CENTRAL</div><div class="uno-current" style="--card-color:'+top.color[1]+'">'+top.num+'<small>'+top.color[0]+'</small></div><p>Elegí una carta de tu mano:</p><div class="uno-hand">'+deck.map((c,i)=>'<button class="uno-choice" data-i="'+i+'" style="--card-color:'+c.color[1]+'">'+c.num+'<small>'+c.color[0]+'</small></button>').join("")+'</div></div>';
         $$(".uno-choice").forEach(b=>b.onclick=()=>{const c=deck[+b.dataset.i];if(c.color===top.color||c.num===top.num){addPoints(10);top=c;deck.splice(+b.dataset.i,1);round++;if(round>=5){finish();return;}updateHud();draw();}else{feedback.textContent="No coincide. Probá con otro color o número.";sound(180);}});
       }
-      round=1;updateHud();draw();
+      round=0;updateHud();draw();
     }
     function startFootball(){
       let goals=0;const dirs=["Izquierda","Centro","Derecha"];
