@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a30">
+  <meta name="description" content="Mi Mundo: deportes, naturaleza, juegos y aventuras interactivas.">
+  <title>Mi Mundo — Mis gustos, mis desafíos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-fish" viewBox="0 0 64 64"><path d="M8 32c12-17 31-19 43-5l8-9v28l-8-9C39 51 20 49 8 32Z" fill="currentColor"/><circle cx="39" cy="27" r="3" fill="#fff"/><path d="M17 32h.1" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 64 64"><rect x="9" y="12" width="34" height="46" rx="6" fill="#ed4052" transform="rotate(-12 9 12)"/><rect x="25" y="7" width="34" height="46" rx="6" fill="#1769e8" transform="rotate(10 25 7)"/><path d="M37 19c-8 9 9 12 0 22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="currentColor"/><path d="m32 18 10 7-4 12H26l-4-12 10-7Zm-10 7-10-3m30 3 10-3M26 37l-6 11m18-11 6 11M32 18V7" stroke="#fff" stroke-width="3" fill="none"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 64 64"><path d="M54 9C27 7 10 19 11 39c1 12 13 18 24 11C48 40 52 23 54 9Z" fill="currentColor"/><path d="M10 57c8-17 19-25 34-37" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-water" viewBox="0 0 64 64"><path d="M32 5C24 19 12 31 12 42a20 20 0 0 0 40 0C52 31 40 19 32 5Z" fill="currentColor"/><path d="M22 43c1 6 5 9 11 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="5" fill="none"/><path d="M7 32h50M32 6c-15 15-15 37 0 52m0-52c15 15 15 37 0 52M12 17h40M12 47h40" stroke="currentColor" stroke-width="3" fill="none"/></symbol>
+    <symbol id="i-run" viewBox="0 0 64 64"><circle cx="42" cy="10" r="7" fill="currentColor"/><path d="m34 22-9 12 12 7 7-11 10 8M25 34 12 30m25 11-8 14m8-14 13 11" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 64 64"><path d="M18 34V15a4 4 0 0 1 8 0v14-19a4 4 0 0 1 8 0v19-16a4 4 0 0 1 8 0v19-11a4 4 0 0 1 8 0v19c0 11-7 18-18 18h-5c-7 0-11-4-15-11L7 37a5 5 0 0 1 8-6l3 3Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Mi Mundo, inicio">
+      <span class="brand-mark">M<span>!</span></span>
+      <span>MI MUNDO<small>GUSTOS · RETOS · DIVERSIÓN</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#gustos">Explorar</a><a href="#arcade">Minijuegos</a><a href="#ranking">Mi progreso</a>
+    </nav>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">♫ <span>Sonido OFF</span></button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> TU ESPACIO, TUS REGLAS</div>
+        <h1>UN MUNDO DE<br><span class="gradient-word">COSAS QUE ME</span><br>APASIONAN<span class="red-dot">.</span></h1>
+        <p>De la naturaleza a la cancha, de una buena partida de UNO! a descubrir el planeta. Acá cada gusto se convierte en una aventura.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#arcade">JUGAR AHORA <span>↗</span></a>
+          <a class="btn btn-ghost" href="#gustos">Conocer mis gustos ↓</a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><span>🎣</span><span>🃏</span><span>⚽</span><span>🌱</span></div><span><strong>8 actividades</strong><br>para descubrir y disfrutar</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración SVG de actividades">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-sticker sticker-blue">¡A JUGAR!</div><div class="hero-sticker sticker-red">+ PUNTOS</div>
+        <svg class="hero-illustration" viewBox="0 0 520 440" role="img" aria-label="Ilustración de una pelota, cartas, planta y agua">
+          <defs><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#368cff"/><stop offset="1" stop-color="#1453bd"/></linearGradient><linearGradient id="leafg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#43d78d"/><stop offset="1" stop-color="#138b55"/></linearGradient></defs>
+          <circle cx="260" cy="220" r="170" fill="#1d3c68" opacity=".45"/>
+          <circle cx="260" cy="220" r="130" fill="none" stroke="#5c8ec8" stroke-dasharray="5 12" opacity=".5"/>
+          <g transform="translate(92 95) rotate(-13 75 100)"><rect x="0" y="0" width="125" height="175" rx="17" fill="#ed4052"/><rect x="14" y="14" width="97" height="147" rx="12" fill="#fff" opacity=".13"/><text x="62" y="115" text-anchor="middle" fill="#fff" font-size="76" font-weight="900">!</text></g>
+          <g transform="translate(285 56) rotate(12 65 80)"><rect x="0" y="0" width="125" height="175" rx="17" fill="#1769e8"/><path d="M24 45c30-30 60 30 83 0M24 87c30-30 60 30 83 0" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="62" cy="132" r="16" fill="#fff"/></g>
+          <g transform="translate(205 245)"><circle cx="76" cy="76" r="68" fill="#f7f9ff"/><path d="m76 36 25 18-9 29H60l-9-29 25-18Zm-25 18-24-8m74 8 24-8M60 83 46 111m46-28 14 28M76 36V10" stroke="#1769e8" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(388 248)"><path d="M25 104C5 62 19 17 68 4c13 48-3 91-43 100Z" fill="url(#leafg)"/><path d="M24 103 57 27" stroke="#d6ffe7" stroke-width="5" fill="none"/><path d="M23 104c-4-34-31-48-23-75 36 5 50 37 23 75Z" fill="#2dbb78"/><path d="M4 116h74l-9 65H13Z" fill="#ed4052"/><path d="M0 116h82" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+          <g fill="#fff"><circle cx="86" cy="315" r="5"/><circle cx="450" cy="94" r="7"/><circle cx="157" cy="45" r="4"/><path d="m440 180 7 15 15 7-15 7-7 15-7-15-15-7 15-7Z" fill="#f8c94b"/></g>
+        </svg>
+        <div class="floating-score"><span>★</span><div><strong>Tu próxima aventura</strong><small>Empieza con un clic</small></div></div>
+      </div>
+      <div class="hero-bottom"><span>01 / 08</span><span class="hero-line"></span><span>DESLIZÁ PARA EXPLORAR</span></div>
+    </section>
+
+    <section class="stats-strip" aria-label="Resumen de progreso">
+      <div><strong id="totalScore">0</strong><span>PUNTOS TOTALES</span></div><div><strong id="gamesPlayed">0</strong><span>PARTIDAS JUGADAS</span></div><div><strong id="bestScore">0</strong><span>MEJOR PUNTAJE</span></div><div><strong id="badgesCount">0/8</strong><span>INSIGNIAS GANADAS</span></div>
+    </section>
+
+    <section class="section interests-section" id="gustos">
+      <div class="section-heading"><div><span class="eyebrow">UN POCO DE TODO</span><h2>ESTAS SON MIS <span class="blue-word">PASIONES.</span></h2></div><p>Ocho gustos diferentes. Cada uno tiene su propio desafío, su propio estilo y una recompensa esperándote.</p></div>
+      <div class="interest-grid" id="interestGrid">
+        <article class="interest-card card-fishing"><div class="card-top"><span class="card-number">01</span><span class="card-tag">NATURALEZA</span></div><div class="interest-icon"><svg><use href="#i-fish"/></svg></div><h3>Ir a pescar</h3><p>Paciencia, tranquilidad y emoción junto al agua.</p><button class="text-link" data-game="fishing">DESCUBRIR RETO <span>↗</span></button></article>
+        <article class="interest-card card-uno"><div class="card-top"><span class="card-number">02</span><span class="card-tag">ESTRATEGIA</span></div><div class="interest-icon"><svg><use href="#i-cards"/></svg></div><h3>Jugar al UNO!</h3><p>Colores, números y decisiones rápidas. ¡UNO!</p><button class="text-link" data-game="uno">DESCUBRIR RETO <span>↗</span></button></article>
+        <article class="interest-card card-football"><div class="card-top"><span class="card-number">03</span><span class="card-tag">DEPORTE</span></div><div class="interest-icon"><svg><use href="#i-ball"/></svg></div><h3>Fútbol</h3><p>Precisión, goles y pasión por el equipo.</p><button class="text-link" data-game="football">DESCUBRIR RETO <span>↗</span></button></article>
+        <article class="interest-card card-handball"><div class="card-top"><span class="card-number">04</span><span class="card-tag">DEPORTE</span></div><div class="interest-icon"><svg><use href="#i-hand"/></svg></div><h3>Handball</h3><p>Reflejos rápidos y lanzamientos al arco.</p><button class="text-link" data-game="handball">DESCUBRIR RETO <span>↗</span></button></article>
+        <article class="interest-card card-plant"><div class="card-top"><span class="card-number">05</span><span class="card-tag">VERDE VIDA</span></div><div class="interest-icon"><svg><use href="#i-leaf"/></svg></div><h3>Plantar</h3><p>Sembrar, cuidar y ver crecer algo increíble.</p><button class="text-link" data-game="plant">DESCUBRIR RETO <span>↗</span></button></article>
+        <article class="interest-card card-swim"><div class="card-top"><span class="card-number">06</span><span class="card-tag">AGUA</span></div><div class="interest-icon"><svg><use href="#i-water"/></svg></div><h3>Nadar</h3><p>Ritmo, coordinación y energía en el agua.</p><button class="text-link" data-game="swim">DESCUBRIR RETO <span>↗</span></button></article>
+        <article class="interest-card card-geo"><div class="card-top"><span class="card-number">07</span><span class="card-tag">CONOCIMIENTO</span></div><div class="interest-icon"><svg><use href="#i-globe"/></svg></div><h3>Geografía</h3><p>Países, capitales y rincones del planeta.</p><button class="text-link" data-game="geo">DESCUBRIR RETO <span>↗</span></button></article>
+        <article class="interest-card card-pe"><div class="card-top"><span class="card-number">08</span><span class="card-tag">MOVIMIENTO</span></div><div class="interest-icon"><svg><use href="#i-run"/></svg></div><h3>Educación física</h3><p>Desafíos de coordinación, agilidad y movimiento.</p><button class="text-link" data-game="pe">DESCUBRIR RETO <span>↗</span></button></article>
+      </div>
+    </section>
+
+    <section class="arcade-section" id="arcade">
+      <div class="arcade-heading"><div><span class="eyebrow">MODO ARCADE ACTIVADO</span><h2>HORA DE <span class="green-word">JUGAR.</span></h2><p>Elegí un desafío, conseguí puntos y superá tus propios récords.</p></div><div class="arcade-counter"><span class="pulse"></span> 8 JUEGOS DISPONIBLES</div></div>
+      <div class="game-grid">
+        <article class="game-tile tile-fishing"><div class="tile-art art-fishing"><span>🎣</span><i>〰</i></div><div class="tile-info"><div class="tile-meta"><span>01 · REFLEJOS</span><b id="best-fishing">RÉCORD 0</b></div><h3>Pesca relámpago</h3><p>¡Tocá cuando pique el pez!</p><button class="play-btn" data-game="fishing">JUGAR <span>→</span></button></div></article>
+        <article class="game-tile tile-uno"><div class="tile-art art-uno"><span class="uno-card red-card">7</span><span class="uno-card blue-card">2</span><span class="uno-card green-card">UNO!</span></div><div class="tile-info"><div class="tile-meta"><span>02 · ESTRATEGIA</span><b id="best-uno">RÉCORD 0</b></div><h3>UNO! relámpago</h3><p>Elegí la carta que coincide.</p><button class="play-btn" data-game="uno">JUGAR <span>→</span></button></div></article>
+        <article class="game-tile tile-football"><div class="tile-art art-football"><span>⚽</span><div class="goal-lines"></div></div><div class="tile-info"><div class="tile-meta"><span>03 · PRECISIÓN</span><b id="best-football">RÉCORD 0</b></div><h3>Penales</h3><p>Apuntá y convertí 5 penales.</p><button class="play-btn" data-game="football">JUGAR <span>→</span></button></div></article>
+        <article class="game-tile tile-handball"><div class="tile-art art-handball"><span>🤾</span><div class="target-rings"></div></div><div class="tile-info"><div class="tile-meta"><span>04 · PUNTERÍA</span><b id="best-handball">RÉCORD 0</b></div><h3>Handball al arco</h3><p>Apuntá a los espacios del arco.</p><button class="play-btn" data-game="handball">JUGAR <span>→</span></button></div></article>
+        <article class="game-tile tile-plant"><div class="tile-art art-plant"><span>🪴</span><span class="sun">☀</span></div><div class="tile-info"><div class="tile-meta"><span>05 · CUIDADO</span><b id="best-plant">RÉCORD 0</b></div><h3>Mi pequeño jardín</h3><p>Regá y cuidá tu planta.</p><button class="play-btn" data-game="plant">JUGAR <span>→</span></button></div></article>
+        <article class="game-tile tile-swim"><div class="tile-art art-swim"><span>🏊</span><div class="water-lines"></div></div><div class="tile-info"><div class="tile-meta"><span>06 · RITMO</span><b id="best-swim">RÉCORD 0</b></div><h3>Carrera acuática</h3><p>Alterná brazadas para avanzar.</p><button class="play-btn" data-game="swim">JUGAR <span>→</span></button></div></article>
+        <article class="game-tile tile-geo"><div class="tile-art art-geo"><span>🌎</span><i>✦</i></div><div class="tile-info"><div class="tile-meta"><span>07 · SABER</span><b id="best-geo">RÉCORD 0</b></div><h3>Reto geográfico</h3><p>¿Cuánto sabés del mundo?</p><button class="play-btn" data-game="geo">JUGAR <span>→</span></button></div></article>
+        <article class="game-tile tile-pe"><div class="tile-art art-pe"><span>🏃</span><i>⚡</i></div><div class="tile-info"><div class="tile-meta"><span>08 · AGILIDAD</span><b id="best-pe">RÉCORD 0</b></div><h3>Desafío activo</h3><p>Completá retos de movimiento.</p><button class="play-btn" data-game="pe">JUGAR <span>→</span></button></div></article>
+      </div>
+    </section>
+
+    <section class="progress-section" id="ranking">
+      <div class="progress-copy"><span class="eyebrow">TU CAMINO</span><h2>CADA PARTIDA<br>CUENTA<span class="red-dot">.</span></h2><p>Jugá, sumá puntos y desbloqueá insignias. Tu progreso queda guardado en este dispositivo.</p><div class="level-line"><div><span>NIVEL ACTUAL</span><strong id="levelName">Principiante</strong></div><strong id="levelPoints">0 / 100 XP</strong></div><div class="progress-track"><span id="levelProgress"></span></div><button class="btn btn-primary" id="resetProgress" type="button">REINICIAR PROGRESO</button></div>
+      <div class="achievement-panel"><div class="achievement-head"><h3>Mis insignias</h3><span id="badgeSummary">0 de 8</span></div><div class="badge-grid" id="badgeGrid">
+        <div class="badge-item locked" data-badge="fishing"><span>🎣</span><small>Pescador</small></div><div class="badge-item locked" data-badge="uno"><span>🃏</span><small>Maestro UNO!</small></div><div class="badge-item locked" data-badge="football"><span>⚽</span><small>Goleador</small></div><div class="badge-item locked" data-badge="handball"><span>🤾</span><small>Lanzador</small></div><div class="badge-item locked" data-badge="plant"><span>🌱</span><small>Jardinero</small></div><div class="badge-item locked" data-badge="swim"><span>🏊</span><small>Nadador</small></div><div class="badge-item locked" data-badge="geo"><span>🌎</span><small>Explorador</small></div><div class="badge-item locked" data-badge="pe"><span>🏅</span><small>En movimiento</small></div>
+      </div><div class="achievement-note"><span>✦</span> Completá al menos una partida de cada juego para conseguir todas las insignias.</div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">M<span>!</span></span><span>MI MUNDO<small>GUSTOS · RETOS · DIVERSIÓN</small></span></a><p>Hecho con energía, curiosidad y muchas ganas de jugar.</p><a href="#inicio" class="back-top">VOLVER ARRIBA ↑</a></footer>
+
+  <div class="game-modal" id="gameModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="game-dialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+      <button class="modal-close" id="closeGame" aria-label="Cerrar juego">×</button>
+      <div class="modal-kicker" id="gameKicker">MINIJUEGO</div><h2 id="gameTitle">Desafío</h2><p class="modal-description" id="gameDescription"></p>
+      <div class="game-hud"><div><small>PUNTAJE</small><strong id="gameScore">0</strong></div><div><small>RÉCORD</small><strong id="gameBest">0</strong></div><div><small>RONDA</small><strong id="gameRound">—</strong></div></div>
+      <div class="game-stage" id="gameStage"></div>
+      <div class="game-feedback" id="gameFeedback" aria-live="polite">¡Preparado!</div>
+      <div class="modal-actions"><button class="btn btn-primary" id="startGame">EMPEZAR</button><button class="btn btn-ghost dark-ghost" id="restartGame">REINICIAR</button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+  (() => {
+    "use strict";
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+    const games = {
+      fishing:{title:"Pesca relámpago",kicker:"🎣 REFLEJOS",description:"Esperá a que el agua se mueva y tocá el botón lo más rápido posible. Tenés 3 intentos.",best:0},
+      uno:{title:"UNO! relámpago",kicker:"🃏 ESTRATEGIA",description:"Elegí una carta que coincida con el color o el número de la carta central. ¡Sumá puntos!",best:0},
+      football:{title:"Penales",kicker:"⚽ PRECISIÓN",description:"Elegí una esquina del arco para patear. El arquero intentará adivinar tu tiro. Tenés 5 penales.",best:0},
+      handball:{title:"Handball al arco",kicker:"🤾 PUNTERÍA",description:"Apuntá a uno de los tres sectores. El arquero se mueve: buscá el hueco libre.",best:0},
+      plant:{title:"Mi pequeño jardín",kicker:"🌱 CUIDADO",description:"Tu semilla necesita agua, sol y cariño. Elegí las acciones correctas para verla crecer.",best:0},
+      swim:{title:"Carrera acuática",kicker:"🏊 RITMO",description:"Presioná alternadamente BRAZADA IZQUIERDA y BRAZADA DERECHA para llegar a la meta.",best:0},
+      geo:{title:"Reto geográfico",kicker:"🌎 CONOCIMIENTO",description:"Respondé 5 preguntas sobre países, capitales y geografía. Cada respuesta correcta suma puntos.",best:0},
+      pe:{title:"Desafío activo",kicker:"🏅 AGILIDAD",description:"Completá una secuencia de desafíos de coordinación y movimiento. ¡Vos podés!",best:0}
+    };
+    const initial = {score:0,played:0,best:0,bests:{},badges:[],games:{}};
+    let data;
+    try { data = {...initial,...JSON.parse(localStorage.getItem("miMundoProgress")||"{}")}; } catch { data={...initial}; }
+    data.bests ||= {}; data.badges ||= []; data.games ||= {};
+    let current=null, points=0, round=0, running=false, timers=[], audioOn=false, audioCtx=null;
+    const modal=$("#gameModal"), stage=$("#gameStage"), feedback=$("#gameFeedback");
+    const save=()=>localStorage.setItem("miMundoProgress",JSON.stringify(data));
+    const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];};
+    const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id);return id;};
+    const sound=(freq=520,duration=.08)=>{if(!audioOn)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;g.gain.value=.045;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.stop(audioCtx.currentTime+duration);}catch{}};
+    function renderProgress(){
+      $("#totalScore").textContent=data.score;$("#gamesPlayed").textContent=data.played;$("#bestScore").textContent=data.best;$("#badgesCount").textContent=data.badges.length+"/8";
+      $("#badgeSummary").textContent=data.badges.length+" de 8";
+      const level=Math.floor(data.score/100)+1, xp=data.score%100;
+      $("#levelName").textContent=["Principiante","Explorador","Aventurero","Especialista","Leyenda"][Math.min(4,Math.floor((level-1)/3))];
+      $("#levelPoints").textContent=xp+" / 100 XP";$("#levelProgress").style.width=xp+"%";
+      Object.keys(games).forEach(id=>{$("#best-"+id).textContent="RÉCORD "+(data.bests[id]||0);});
+      $$(".badge-item").forEach(el=>el.classList.toggle("unlocked",data.badges.includes(el.dataset.badge)));
+    }
+    function openGame(id){
+      if(!games[id])return;current=id;points=0;round=0;running=false;clearTimers();
+      const g=games[id];$("#gameTitle").textContent=g.title;$("#gameKicker").textContent=g.kicker;$("#gameDescription").textContent=g.description;
+      $("#gameScore").textContent="0";$("#gameBest").textContent=data.bests[id]||0;$("#gameRound").textContent="—";
+      $("#startGame").textContent="EMPEZAR";feedback.textContent="¡Preparado para el desafío!";
+      modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");
+      renderStageIntro(id);sound(440);
+    }
+    function renderStageIntro(id){
+      const intros={fishing:'<div class="intro-art">🎣<span>🌊</span></div><p>La paciencia tiene recompensa...</p>',uno:'<div class="uno-center"><span class="uno-card red-card">7</span><span class="uno-card green-card">?</span><span class="uno-card blue-card">2</span></div><p>¿Podrás combinar todas las cartas?</p>',football:'<div class="mini-goal">🥅<span>⚽</span></div><p>¡Elegí dónde patear!</p>',handball:'<div class="mini-goal hand-goal">🥅<span>🤾</span></div><p>Buscá el espacio libre.</p>',plant:'<div class="plant-growth">🌰</div><p>Una pequeña semilla puede crecer mucho.</p>',swim:'<div class="swim-lane">🏊 <span>〰 〰 〰</span></div><p>¡A nadar hasta la meta!</p>',geo:'<div class="intro-art">🌎</div><p>5 preguntas. ¿Cuántas acertarás?</p>',pe:'<div class="intro-art">🏃‍♂️</div><p>¡Prepará el cuerpo para moverte!</p>'};
+      stage.innerHTML=intros[id];
+    }
+    function updateHud(){ $("#gameScore").textContent=points;$("#gameRound").textContent=round+(current==="fishing"?" / 3":current==="football"||current==="handball"?" / 5":current==="geo"?" / 5":current==="pe"?" / 4":""); }
+    function addPoints(n){points+=n;$("#gameScore").textContent=points;sound(n>0?660:180);feedback.textContent=n>0?"¡Bien hecho! +"+n+" puntos":"¡Seguí intentando!";}
+    function finish(){
+      if(!current)return;running=false;clearTimers();
+      const id=current, old=data.bests[id]||0;data.score+=points;data.played++;data.best=Math.max(data.best,points);data.bests[id]=Math.max(old,points);
+      const badge=!data.badges.includes(id);if(badge)data.badges.push(id);save();renderProgress();
+      stage.innerHTML='<div class="result-emoji">'+(points>=30?"🏆":"🎉")+'</div><h3>¡Desafío terminado!</h3><p>Conseguiste <strong>'+points+' puntos</strong>.</p><p>'+(points>old?"¡Nuevo récord personal!":"Tu récord es "+data.bests[id]+" puntos.")+'</p>'+(badge?'<div class="new-badge">✦ ¡Nueva insignia desbloqueada!</div>':'');
+      feedback.textContent="¡Gracias por jugar!";$("#startGame").textContent="JUGAR OTRA VEZ";$("#gameBest").textContent=data.bests[id];$("#gameRound").textContent="✓";toast(badge?"¡Insignia desbloqueada!":"Puntos guardados");
+    }
+    function start(){
+      clearTimers();points=0;round=0;running=true;updateHud();$("#startGame").textContent="EN JUEGO";feedback.textContent="¡Vamos!";
+      ({fishing:startFishing,uno:startUno,football:startFootball,handball:startHandball,plant:startPlant,swim:startSwim,geo:startGeo,pe:startPE})[current]();
+    }
+    function startFishing(){
+      round=1;updateHud();let ready=false;
+      stage.innerHTML='<div class="fishing-scene"><div class="water-surface"></div><div class="fish-target">🐟</div><p id="fishMessage">Esperá... no te apures.</p><button class="action-game-btn" id="fishTap" disabled>¡PICÓ!</button></div>';
+      const delay=()=>{if(!running)return;ready=false;$("#fishTap").disabled=true;$("#fishMessage").textContent="Esperá que pique...";later(()=>{if(!running)return;ready=true;$("#fishTap").disabled=false;$("#fishMessage").textContent="¡AHORA! ¡PICÓ!";sound(850);},1200+Math.random()*2500);};
+      $("#fishTap").onclick=()=>{if(!running)return;if(!ready){feedback.textContent="¡Demasiado pronto! Esperá la señal.";sound(160);return;}ready=false;addPoints(10);round++;if(round>3){finish();return;}updateHud();$("#fishMessage").textContent="¡Buena pesca!";$("#fishTap").disabled=true;later(delay,700);};
+      delay();
+    }
+    const colors=[["ROJO","#ed4052"],["AZUL","#1769e8"],["VERDE","#18a765"],["AMARILLO","#e9b83e"]];
+    function startUno(){
+      let deck=[];for(let i=0;i<5;i++)deck.push({color:colors[Math.floor(Math.random()*4)],num:Math.floor(Math.random()*9)+1});
+      let top={color:colors[Math.floor(Math.random()*4)],num:Math.floor(Math.random()*9)+1};
+      function draw(){stage.innerHTML='<div class="uno-board"><div class="uno-top-label">CARTA CENTRAL</div><div class="uno-current" style="--card-color:'+top.color[1]+'">'+top.num+'<small>'+top.color[0]+'</small></div><p>Elegí una carta de tu mano:</p><div class="uno-hand">'+deck.map((c,i)=>'<button class="uno-choice" data-i="'+i+'" style="--card-color:'+c.color[1]+'">'+c.num+'<small>'+c.color[0]+'</small></button>').join("")+'</div></div>';
+        $$(".uno-choice").forEach(b=>b.onclick=()=>{const c=deck[+b.dataset.i];if(c.color===top.color||c.num===top.num){addPoints(10);top=c;deck.splice(+b.dataset.i,1);round++;if(round>=5){finish();return;}updateHud();draw();}else{feedback.textContent="No coincide. Probá con otro color o número.";sound(180);}});
+      }
+      round=0;updateHud();draw();
+    }
+    function startFootball(){
+      let goals=0;const dirs=["Izquierda","Centro","Derecha"];
+      function shoot(){stage.innerHTML='<div class="shootout"><div class="goal-net"><button data-dir="Izquierda">↖</button><button data-dir="Centro">↑</button><button data-dir="Derecha">↗</button><span class="keeper">🧤</span></div><p>¿Dónde pateás?</p><div class="shot-status">Goles: '+goals+' / 5</div></div>';
+        $$("[data-dir]").forEach(b=>b.onclick=()=>{const goalie=dirs[Math.floor(Math.random()*3)],hit=b.dataset.dir!==goalie;if(hit){goals++;addPoints(10);}else{feedback.textContent="¡El arquero la atajó!";sound(180);}round++;if(round>=5){finish();return;}updateHud();stage.querySelector(".shot-status").textContent="Goles: "+goals+" / 5";$$("[data-dir]").forEach(x=>x.disabled=true);later(shoot,650);});
+      }shoot();
+    }
+    function startHandball(){
+      let hits=0;function throwBall(){const keeper=Math.floor(Math.random()*3);stage.innerHTML='<div class="handball-stage"><div class="handball-goal">'+[0,1,2].map((v)=>'<button class="goal-zone '+(v===keeper?"keeper-zone":"")+'" data-zone="'+v+'">'+(v===keeper?"🧤":"🎯")+'</button>').join("")+'</div><p>Elegí un sector del arco:</p><strong>'+hits+' lanzamientos acertados</strong></div>';
+        $$(".goal-zone").forEach(b=>b.onclick=()=>{if(+b.dataset.zone!==keeper){hits++;addPoints(10);}else{feedback.textContent="¡El arquero llegó!";sound(180);}round++;if(round>=5){finish();return;}updateHud();later(throwBall,550);});
+      }throwBall();
+    }
+    function startPlant(){
+      let water=0,sun=0,care=0;function garden(){const growth=water+sun+care;const plant=growth>=6?"🌳":growth>=4?"🪴":growth>=2?"🌱":"🌰";stage.innerHTML='<div class="garden-game"><div class="garden-sky">☀️ <span>☁️</span></div><div class="garden-plant">'+plant+'</div><div class="garden-soil"></div><div class="garden-stats"><span>💧 '+water+'/2</span><span>☀️ '+sun+'/2</span><span>💚 '+care+'/2</span></div><div class="garden-actions"><button data-care="water" '+(water>=2?"disabled":"")+'>💧 Regar</button><button data-care="sun" '+(sun>=2?"disabled":"")+'>☀️ Dar sol</button><button data-care="care" '+(care>=2?"disabled":"")+'>💚 Cuidar</button></div></div>';
+        $$("[data-care]").forEach(b=>b.onclick=()=>{const k=b.dataset.care;if(k==="water")water++;if(k==="sun")sun++;if(k==="care")care++;addPoints(5);round=water+sun+care;updateHud();if(round>=6){points+=10;finish();return;}garden();});
+      }garden();round=0;updateHud();
+    }
+    function startSwim(){
+      let strokes=0,last="",meter=0;function pool(){stage.innerHTML='<div class="pool-game"><div class="pool-track"><div class="pool-progress" style="width:'+meter+'%"></div><span class="swimmer">🏊</span></div><div class="pool-distance">'+meter+'% COMPLETADO</div><div class="swim-buttons"><button data-stroke="L">← BRAZADA IZQUIERDA</button><button data-stroke="R">BRAZADA DERECHA →</button></div><small>Alterná los lados para avanzar.</small></div>';
+        $$("[data-stroke]").forEach(b=>b.onclick=()=>{const side=b.dataset.stroke;if(side===last){feedback.textContent="¡Alterná los brazos!";sound(170);return;}last=side;strokes++;meter=Math.min(100,meter+20);addPoints(5);round=strokes;updateHud();if(meter>=100){points+=10;finish();return;}pool();});
+      }pool();
+    }
+    const questions=[
+      ["¿Cuál es la capital de Argentina?",["Buenos Aires","Córdoba","Rosario"],0],
+      ["¿En qué continente está Egipto?",["Europa","África","Asia"],1],
+      ["¿Cuál es el océano más grande?",["Atlántico","Índico","Pacífico"],2],
+      ["¿Qué país tiene forma de bota?",["Italia","Chile","Japón"],0],
+      ["¿Cuál es la montaña más alta del mundo?",["Aconcagua","Everest","Kilimanjaro"],1],
+      ["¿Cuál es la capital de Brasil?",["Río de Janeiro","Brasilia","São Paulo"],1],
+      ["¿En qué continente está Japón?",["Asia","Oceanía","Europa"],0]
+    ];
+    function startGeo(){let qs=[...questions].sort(()=>Math.random()-.5).slice(0,5),idx=0;function ask(){const q=qs[idx];stage.innerHTML='<div class="geo-question"><span class="question-count">PREGUNTA '+(idx+1)+' DE 5</span><h3>'+q[0]+'</h3><div class="geo-options">'+q[1].map((a,i)=>'<button data-answer="'+i+'">'+a+'</button>').join("")+'</div></div>';
+        $$("[data-answer]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.answer===q[2];if(ok)addPoints(10);else feedback.textContent="¡No pasa nada! La respuesta era "+q[1][q[2]]+".";idx++;round=idx;updateHud();if(idx>=5){finish();return;}later(ask,650);});
+      }ask();
+    }
+    const peChallenges=[["Hacé 5 saltos suaves","🦘"],["Tocá tus hombros 8 veces","🙌"],["Mantené el equilibrio 5 segundos","🧍"],["Hacé 5 sentadillas controladas","🏃"]];
+    function startPE(){let idx=0;function challenge(){const c=peChallenges[idx];stage.innerHTML='<div class="pe-challenge"><div>'+c[1]+'</div><h3>'+c[0]+'</h3><p>Cuando termines, confirmá el desafío.</p><button class="action-game-btn" id="donePE">¡LO HICE!</button></div>';$("#donePE").onclick=()=>{addPoints(10);idx++;round=idx;updateHud();if(idx>=4){finish();return;}challenge();};}challenge();}
+    function closeGame(){clearTimers();running=false;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");current=null;}
+    function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400);}
+    $$("[data-game]").forEach(b=>b.addEventListener("click",()=>openGame(b.dataset.game)));
+    $("#startGame").addEventListener("click",()=>{if(!current)return;if(!running)start();});
+    $("#restartGame").addEventListener("click",()=>{if(current)openGame(current);});
+    $("#closeGame").addEventListener("click",closeGame);
+    $$(".modal-backdrop").forEach(b=>b.addEventListener("click",closeGame));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeGame();});
+    $("#soundToggle").addEventListener("click",e=>{audioOn=!audioOn;e.currentTarget.setAttribute("aria-pressed",String(audioOn));e.currentTarget.querySelector("span").textContent=audioOn?"Sonido ON":"Sonido OFF";sound(600);});
+    $("#resetProgress").addEventListener("click",()=>{if(confirm("¿Seguro que querés borrar todos tus puntos, récords e insignias?")){data={...initial,bests:{},badges:[],games:{}};save();renderProgress();toast("Progreso reiniciado");}});
+    renderProgress();
+  })();
+  </script>
+</body>
+</html>
